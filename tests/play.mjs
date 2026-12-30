@@ -1,13 +1,15 @@
-// Plays the game in headless Chrome. Usage: node tests/play.mjs <lessons|practice|memory|race|read|shots> <width> <height> <port>
-// Set PAGE=readmyspread.html to play that look; `read` mode needs it. Set CHROME to the browser path if it is not /usr/bin/google-chrome.
+// Plays the game in headless Chrome. Usage: node tests/play.mjs <lessons|practice|memory|race|read|written|shots> <width> <height> <port>
+// Set PAGE=vesper.html to play the toy theatre look; `read` and `written` need the main page. Set CHROME to the browser path if it is not /usr/bin/google-chrome.
 import puppeteer from 'puppeteer-core';
 import http from 'http'; import fs from 'fs';
 const [,,mode,W,H,port]=process.argv; const mime={html:'text/html',js:'text/javascript',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webmanifest:'application/manifest+json',css:'text/css',txt:'text/plain',json:'application/json',woff2:'font/woff2'};
-const s=http.createServer((q,r)=>{const f='./public'+(q.url.split(/[?#]/)[0].replace(/\/$/,'/index.html'));if(!fs.existsSync(f)){r.writeHead(404).end();return}r.writeHead(200,{'content-type':mime[f.split('.').pop()]});r.end(fs.readFileSync(f))}).listen(+port);
+// the site's security headers apply here too, so a blocked script or font shows up as an error
+const csp=/Content-Security-Policy: (.*)/.exec(fs.readFileSync('public/_headers','utf8'))[1]; let api={fail:500}, asked=[];
+const s=http.createServer((q,r)=>{if(q.url==='/api/read'){let d='';q.on('data',c=>d+=c).on('end',async()=>{const b=JSON.parse(d);asked.push(b);await new Promise(k=>setTimeout(k,api.wait??0));if(api.fail){r.writeHead(api.fail).end('{}');return}r.writeHead(200,{'content-type':'application/json'}).end(JSON.stringify(api.care?{status:'ok',needs_care:true,verdict:'Put the cards down for a moment.'}:{status:'ok',needs_care:false,verdict:'A written verdict.',sections:b.cards.slice(0,api.short?-1:undefined).map(c=>({card:c.name,position:c.position,text:'Written for '+c.name+'.'})),close:'A written question?'}))});return}const f='./public'+(q.url.split(/[?#]/)[0].replace(/\/$/,'/index.html'));if(!fs.existsSync(f)){r.writeHead(404).end();return}r.writeHead(200,{'content-type':mime[f.split('.').pop()],'content-security-policy':csp});r.end(fs.readFileSync(f))}).listen(+port);
 const b=await puppeteer.launch({executablePath:process.env.CHROME??'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const g=await b.newPage(); await g.setViewport({width:+W,height:+H,deviceScaleFactor:mode=='shots'?1:0.5});
 if(mode!='shots') await g.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
-let errs=0; g.on('pageerror',e=>{errs++;console.log('ERR',e.message)}); g.on('console',m=>{if(m.type()=='error')console.log('console',m.text())}); g.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())});
+let errs=0; g.on('pageerror',e=>{errs++;console.log('ERR',e.message)}); g.on('console',m=>{if(m.type()=='error'&&!/api\/read/.test(m.location().url??'')){console.log('console',m.text());errs++}}); g.on('response',r=>{if(r.status()>=400&&!r.url().endsWith('/api/read'))console.log(r.status(),r.url())});
 if(mode=='shots') fs.mkdirSync('shots',{recursive:true}); const T0=Date.now(), sleep=ms=>new Promise(r=>setTimeout(r,ms));
 await g.goto(`http://localhost:${port}/${process.env.PAGE??''}`); await g.waitForFunction(()=>!document.getElementById('b-start').disabled,{timeout:30000});
 let n=0; const shot=async t=>{ if(mode=='shots') await g.screenshot({path:`shots/p-${W}-${n++}-${t}.png`}) };
@@ -48,6 +50,22 @@ try{
      const r=await g.evaluate(()=>({n:document.querySelectorAll('.reading__card').length,verdict:document.querySelector('.reading__verdict').textContent,reversed:document.querySelectorAll('.reading__card img.reversed').length,blank:[...document.querySelectorAll('.reading__card p')].filter(p=>!p.textContent.trim()).length,wide:document.getElementById('sheet').scrollWidth-document.getElementById('sheet').clientWidth}));
      console.log(name,JSON.stringify(r)); if(r.n!==n||r.blank||r.wide>0) errs++; await g.click('#b-again'); x=await state(); if(!(await g.evaluate(()=>document.getElementById('sheet').hidden))) throw new Error('sheet stayed open'); }
    console.log('overflow',over); }
+ else if(mode=='written'){
+   const tap=async t=>{const i=x.acts.findIndex(a=>a.startsWith(t)); if(i<0) throw new Error('no '+t+JSON.stringify(x)); const o=x; await click(i); x=await settle(o)};
+   const sheet=()=>g.evaluate(()=>({verdict:document.querySelector('.reading__verdict').textContent,texts:[...document.querySelectorAll('.reading__card p:not(.where)')].map(p=>p.textContent),close:document.querySelector('#reading .close').textContent,source:document.getElementById('source').textContent}));
+   await tap('Read my cards');
+   for(const [name,how,check] of [
+     ['written',{},r=>r.verdict==='A written verdict.'&&r.texts.length===3&&r.texts.every(t=>t.startsWith('Written for'))&&r.close==='A written question?'&&/not stored/.test(r.source)],
+     ['slow',{wait:1500},r=>r.verdict==='A written verdict.'],
+     ['skipped',{wait:4000},r=>r.verdict!=='A written verdict.'&&/^This reading is put/.test(r.source)],
+     ['one section missing',{short:true},r=>r.verdict==='A written verdict.'&&r.texts.slice(0,2).every(t=>t.startsWith('Written for'))&&r.texts[2]&&!r.texts[2].startsWith('Written')],
+     ['limit',{fail:429},r=>/today's written readings/.test(r.source)&&r.texts.length===3],
+     ['server down',{fail:500},r=>/did not come through/.test(r.source)&&r.texts.length===3],
+     ['care',{care:true},r=>r.verdict.startsWith('Put the cards')&&!r.texts.length&&/13 11 14/.test(r.close)]]){
+     api=how; const before=asked.length; await tap('What am I'); await tap('Past, present'); await tap('Shuffle'); await tap('Deal'); if(asked.length!==before) throw new Error('asked before a card was turned'); await tap('Turn the card'); await tap('Next card'); await click(x.acts.indexOf('Turn them all'));
+     if(how.wait){ await g.waitForFunction(()=>/^Reading your/.test(document.getElementById('head').textContent),{timeout:4000}); if(name==='skipped') await click(0); }
+     await g.waitForFunction(()=>!document.getElementById('sheet').hidden,{timeout:6000}); const r=await sheet(), good=check(r)&&asked.length===before+1; console.log(good?'pass':'WRONG',name,good?'':JSON.stringify(r)); if(!good) errs++; await g.click('#b-again'); x=await state(); }
+   console.log('sent:',JSON.stringify(asked[0])); }
  else if(mode=='race'){
    const all=await g.evaluate(()=>tarot.spreads.filter(s=>s.positions.length>1).map(s=>({id:s.id,name:s.name,n:s.positions.length})));
    const only=process.env.ONLY?.split(','); const run=all.filter(s=>!only||only.includes(s.id));
