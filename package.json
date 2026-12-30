@@ -6,7 +6,7 @@
   "description": "A 3D game that teaches tarot reading on a paper toy theatre stage.",
   "scripts": {
     "start": "python3 -m http.server 8000 --directory public",
-    "test": "node tests/play.mjs lessons 1000 680 8141 && node tests/play.mjs practice 390 760 8142"
+    "test": "node tests/play.mjs lessons 1000 680 8141 && node tests/play.mjs practice 390 760 8142 && node tests/play.mjs memory 390 760 8143 && node tests/play.mjs race 390 760 8144"
   },
   "devDependencies": { "puppeteer-core": "^24.0.0" }
 }

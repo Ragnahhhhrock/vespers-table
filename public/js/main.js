@@ -1,6 +1,7 @@
 import { makeStage } from './stage.js';
 import { makeTable } from './table.js';
 import { LESSONS, practice } from './lessons.js';
+import { memoryMenu, raceMenu } from './games.js';
 import * as sound from './sound.js';
 
 const $ = id => document.getElementById(id), KEY = 'tarot-trainer';
@@ -9,13 +10,13 @@ let done = new Set(store.read().done ?? []), run = 0, stage, table, deck, spread
 sound.set(store.read().sound !== false);
 
 // ---------- panel ----------
-function panel({ head, keys, line, acts }) {
+function panel({ head, keys, line, acts, quiet }) {
   $('head').hidden = !head; $('head').textContent = head ?? ''; $('keys').hidden = !keys; $('keys').textContent = keys ?? '';
-  $('line').textContent = line; stage.talk(Math.min(3200, 500 + line.length * 28));
+  $('line').textContent = line; if (!quiet) stage.talk(Math.min(3200, 500 + line.length * 28));
   $('acts').className = acts.length > 1 ? 'many' : '';
   $('acts').replaceChildren(...acts.map(a => { const b = document.createElement('button'); b.textContent = a.text; b.onclick = a.go; if (a.main ?? acts.length === 1) b.className = 'main'; return b; }));
   $('panel').scrollTop = 0;
-  if (!document.activeElement || document.activeElement === document.body) $('acts').firstChild?.focus({ preventScroll: true });
+  if (!quiet && (!document.activeElement || document.activeElement === document.body)) $('acts').firstChild?.focus({ preventScroll: true });
 }
 const pick = a => a[Math.floor(Math.random() * a.length)];
 const mix = a => { a = [...a]; for (let i = a.length - 1; i > 0; i--) { const j = Math.floor(Math.random() * (i + 1)); [a[i], a[j]] = [a[j], a[i]]; } return a; };
@@ -25,6 +26,7 @@ function helpers(id) {
   const live = pr => new Promise((ok, no) => pr.then(v => { if (id === run) ok(v); }, e => { if (id === run) no(e); }));
   const step = f => live(new Promise(f));
   const p = {
+    live, step, alive: () => id === run,
     say: async (line, { button = 'Go on', hold, head, keys } = {}) => { if (hold) { stage.lean(1); await live(table.hold(hold)); } await step(ok => panel({ head, keys, line, acts: [{ text: button, go: ok }] })); },
     ask: (line, options) => step(ok => {
       const show = (text, left) => panel({ line: text, acts: left.map(o => ({ text: o.text, main: false, go: () => { if (o.right) { sound.good(); ok(); } else { sound.no(); show(o.no, left.filter(x => x !== o)); } } })) });
@@ -69,18 +71,23 @@ function helpers(id) {
   return p;
 }
 
-// ---------- moving between menu and lessons ----------
+// ---------- moving between menu, lessons and games ----------
+function reset() { run++; table.clear(); stage.lean(0); stage.over(0); clock(null); }
+function clock(t) { $('clock').hidden = t === null; if (t !== null) { $('clock').textContent = t.toFixed(1); $('clock').classList.toggle('low', t < 5); } }
+// everything the games need
+const games = { panel, store, mix, clock, sound, menu, begin: (name, go, end) => begin(name, id => go(helpers(id)), end), wait: ms => new Promise(r => setTimeout(r, ms)), leaveTo(go) { reset(); $('where').textContent = 'The table'; $('b-leave').hidden = true; go(); }, get table() { return table; }, get stage() { return stage; }, get deck() { return deck; }, get spreads() { return spreads; } };
 function menu(line) {
-  run++; table.clear(); stage.lean(0); stage.settle(); $('where').textContent = 'The table'; $('b-leave').hidden = true;
+  reset(); stage.settle(); $('where').textContent = 'The table'; $('b-leave').hidden = true;
   const acts = LESSONS.map((l, i) => ({ text: `Lesson ${i + 1}: ${l.name}${done.has(l.id) ? ' (done)' : ''}`, main: !done.has(l.id) && LESSONS.slice(0, i).every(x => done.has(x.id)), go: () => start(l) }));
+  acts.push({ text: 'Memory game', go: () => memoryMenu(games) }, { text: 'Layout race', go: () => raceMenu(games) });
   if (done.has('three-card')) acts.push({ text: 'Practise a spread', go: choose });
   panel({ line: line ?? (done.size ? 'Back again. Pick up where you like.' : 'Evening. Begin with one card. Everyone wants to begin with ten.'), acts });
 }
 function choose() { panel({ line: 'No script this time. Pick a spread and read it yourself.', acts: [...spreads.filter(s => s.level <= 2).map(s => ({ text: s.name, go: () => begin(s.name, id => practice(helpers(id), s), () => 'Table cleared. Again, or something else?') })), { text: 'Back', go: () => menu() }] }); }
 function start(l) { begin(l.name, id => l.run(helpers(id), spreads.find(s => s.id === l.spread)), () => { done.add(l.id); store.write({ done: [...done] }); return done.size === LESSONS.length ? 'Both lessons done. You may now practise without me hovering. I will still hover.' : 'One down. The next lesson is where it gets interesting.'; }); }
 async function begin(name, go, end) {
-  table.clear(); const id = ++run; $('where').textContent = name; $('b-leave').hidden = false;
-  try { await go(id); if (id === run) menu(end()); } catch (e) { console.error(e); if (id === run) menu('Something slipped off the table. Let us try that again.'); }
+  reset(); const id = run; $('where').textContent = name; $('b-leave').hidden = false;
+  try { await go(id); if (id === run) { const line = end(); if (line !== null) menu(line); } } catch (e) { console.error(e); if (id === run) menu('Something slipped off the table. Let us try that again.'); }
 }
 
 // ---------- start ----------
@@ -98,11 +105,16 @@ async function boot() {
   cv.onpointermove = e => { if (table.dragging()) { table.drag(e); return; } if (look) { stage.look((e.clientX - look[0]) * 0.0022, (e.clientY - look[1]) * 0.0018); look = [e.clientX, e.clientY]; return; } if (e.pointerType === 'mouse') cv.style.cursor = table.hot(e) ? 'pointer' : 'grab'; };
   cv.onpointerup = cv.onpointercancel = () => { table.up(); look = null; };
 
+  addEventListener('keydown', e => {
+    if (e.ctrlKey || e.metaKey || e.altKey) return;
+    const b = $('acts').children[+e.key - 1]; if (/^[1-9]$/.test(e.key) && b && $('acts').children.length > 1) { b.click(); return; }
+    if (table.key(e.key)) e.preventDefault();
+  });
   const b = $('b-start'); b.disabled = false; b.textContent = done.size ? 'Return to the table' : 'Take a seat';
   b.onclick = () => { document.body.classList.remove('closed'); $('bar').hidden = false; $('panel').hidden = false; stage.curtain(true); sound.riffle(); menu(); };
   $('b-leave').onclick = () => menu('Leaving mid-reading. Bold. Pick something.');
   const label = () => { $('b-sound').textContent = sound.on() ? 'Sound on' : 'Sound off'; $('b-sound').setAttribute('aria-pressed', sound.on()); };
   $('b-sound').onclick = () => { sound.set(!sound.on()); store.write({ sound: sound.on() }); label(); }; label();
-  window.tarot = { table, done: () => [...done] };
+  window.tarot = { table, spreads, done: () => [...done] };
 }
 boot().catch(e => { console.error(e); $('b-start').textContent = 'This game needs a browser with 3D graphics (WebGL). Try reloading, or a recent Chrome, Edge, Safari or Firefox.'; });

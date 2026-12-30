@@ -1,4 +1,4 @@
-// Plays the game in headless Chrome. Usage: node tests/play.mjs <lessons|practice|shots> <width> <height> <port>
+// Plays the game in headless Chrome. Usage: node tests/play.mjs <lessons|practice|memory|race|shots> <width> <height> <port>
 // Set CHROME to the browser path if it is not /usr/bin/google-chrome.
 import puppeteer from 'puppeteer-core';
 import http from 'http'; import fs from 'fs';
@@ -15,7 +15,7 @@ await shot('title'); await g.click('#b-start');
 const state=()=>g.evaluate(()=>({line:document.getElementById('line').textContent,head:document.getElementById('head').hidden?'':document.getElementById('head').textContent,acts:[...document.querySelectorAll('#acts button')].map(b=>b.textContent),over:document.getElementById('panel').scrollHeight-document.getElementById('panel').clientHeight}));
 const click=i=>g.evaluate(i=>document.querySelectorAll('#acts button')[i].click(),i);
 const settle=async old=>{ for(let k=0;k<200;k++){ const x=await state(); if(x.acts.length&&(x.line!==old.line||x.head!==old.head||x.acts.join()!==old.acts.join())) return x; await sleep(40);} throw new Error('stuck at '+JSON.stringify(old)) };
-await sleep(mode=='shots'?3500:300); let x=await state(); await shot('menu');
+await sleep(mode=='shots'?3500:300); let x=await state(), over=0; await shot('menu');
 async function lesson(label,wrongFirst,drag){ let i=x.acts.findIndex(a=>a.includes(label)); if(i<0) throw new Error('no '+label+JSON.stringify(x.acts)); await click(i); x=await settle(x); let over=0;
   for(let k=0;k<70;k++){ over=Math.max(over,x.over); if(mode!='shots'&&process.env.V) console.log('-',x.head,x.line.slice(0,90),x.acts);
     if(await g.evaluate(()=>document.getElementById('b-leave').hidden)) break;
@@ -30,6 +30,30 @@ try{
  else if(mode=='lessons'){ await lesson('Lesson 1',0,{i:0}); await lesson('Lesson 2',0,{i:0,wrong:true}); console.log(x.acts, await g.evaluate(()=>localStorage['tarot-trainer']));
    // leave midway then restart
    await click(0); x=await settle(x); await g.click('#b-leave'); x=await settle(x); console.log('left:',x.line); await lesson('Lesson 1'); }
+ else if(mode=='memory'){
+   const find=async(label)=>{const i=x.acts.findIndex(a=>a.startsWith(label)); if(i<0) throw new Error('no '+label+JSON.stringify(x.acts)); const o=x; await click(i); x=await settle(o)};
+   await find('Memory game'); await find('Wands'); let miss=0,asked=0;
+   for(let k=0;k<60&&!/^\d+ of \d+$/.test(x.head);k++){ over=Math.max(over,x.over);
+     if(x.acts.length===4){ asked++; const right=await g.evaluate(()=>tarot.table.cards().at(-1).card.keywords.slice(0,3).join(', ').toLowerCase()); const i=x.acts.findIndex(a=>a.toLowerCase()===right); if(i<0) throw new Error('right answer missing '+right); const o=x; await click(asked%3===1&&miss<3&&x.line.startsWith('Card ')?(miss++,(i+1)%4):i); x=await settle(o); if(!x.acts.length) x=await settle(x); }
+     else { const o=x; await click(0); x=await settle(o); } }
+   console.log(x.head,'|',x.line,'| asked',asked,'missed',miss,'overflow',over); if(asked!==10+miss) throw new Error('missed cards should come back once'); if(x.head!==`${10-miss} of 10`) throw new Error('score '+x.head);
+   console.log(await g.evaluate(()=>localStorage['tarot-trainer'])); await find('Back to the sets'); console.log(x.acts); }
+ else if(mode=='race'){
+   const all=await g.evaluate(()=>tarot.spreads.filter(s=>s.positions.length>1).map(s=>({id:s.id,name:s.name,n:s.positions.length})));
+   const only=process.env.ONLY?.split(','); const run=all.filter(s=>!only||only.includes(s.id));
+   await g.evaluate(ids=>{localStorage.setItem('tarot-trainer',JSON.stringify({race:Object.fromEntries(ids.map(i=>[i,{outlines:999}]))}))},all.map(s=>s.id));
+   await click(x.acts.findIndex(a=>a==='Layout race')); x=await settle(x);
+   for(const [k,s] of run.entries()){ const blind=process.env.BLIND==='1'; let o=x; await click(x.acts.findIndex(a=>a.startsWith(s.name))); x=await settle(o); over=Math.max(over,x.over); await sleep(200);
+     o=x; await click(blind?1:0); x=await settle(o).catch(()=>state()); await g.waitForFunction(()=>/^\d+ of /.test(document.getElementById('head').textContent),{timeout:8000});
+     const box=await g.evaluate(()=>{const r=document.getElementById('c').getBoundingClientRect();return[r.left,r.top,r.right,r.bottom]}); let out=0;
+     for(let i=blind?1:0;i<s.n;i++){ const to=await g.evaluate(i=>tarot.table.screen(i),i); if(to[0]<box[0]+4||to[0]>box[2]-4||to[1]<box[1]+4||to[1]>box[3]-4) out++;
+       if(k===0&&i===1){ const w=await g.evaluate(i=>tarot.table.screen(i),0); await g.mouse.click(...w); await sleep(60); console.log('  slip:',(await state()).line); }
+       if(blind){ const f=await g.evaluate(()=>tarot.table.screen('deck')); await g.mouse.move(...f); await g.mouse.down(); await g.mouse.move((f[0]+to[0])/2,(f[1]+to[1])/2); await g.mouse.move(...to); await g.mouse.up(); } else await g.mouse.click(...to);
+       await sleep(60); }
+     await g.waitForFunction(()=>/ s$|time/.test(document.getElementById('head').textContent),{timeout:4000}).catch(async()=>{throw new Error(s.id+' did not finish: '+JSON.stringify(await state()))}); x=await state();
+     console.log(s.id,x.head,x.keys??'',x.line.slice(0,50),out?'OFFSCREEN '+out:''); if(out||!/ s$/.test(x.head)) errs++; o=x; await click(1); x=await settle(o); }
+   // giving up shows the answer
+   let o=x; await click(0); x=await settle(o); await click(0); await g.waitForFunction(()=>/^1 of /.test(document.getElementById('head').textContent),{timeout:8000}); await click(0); await sleep(200); x=await state(); console.log('gave up:',x.head,'|',x.line,'overflow',over); if(x.head!=='Out of time') errs++; }
  else { await g.evaluate(()=>localStorage.setItem('tarot-trainer','{"done":["one-card","three-card"]}')); await g.reload(); await g.waitForFunction(()=>!document.getElementById('b-start').disabled); await g.click('#b-start'); await sleep(300); x=await state();
    for(const nm of ['One card','Past, present','Situation','Yes or no','Mind, body']){ await click(x.acts.findIndex(a=>a.startsWith('Practise'))); x=await settle(x); await lesson(nm,0,nm.startsWith('Mind')?{i:0}:null);} }
 }catch(e){console.log('FAIL',e.message); errs++}

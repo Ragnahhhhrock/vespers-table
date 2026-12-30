@@ -91,8 +91,8 @@ export async function makeStage(canvas) {
   const folds = paint(512, 512, g => { for (let i = 0; i < 16; i++) { g.fillStyle = i % 2 ? OX : DEEP; g.fillRect(i * 32, 0, 32, 512); } g.fillStyle = GILT; g.fillRect(0, 440, 512, 14); });
   const curtain = [-1, 1].map(d => { const m = new T.Mesh(new T.PlaneGeometry(1.5, 1.6), new T.MeshBasicMaterial({ map: folds })); m.position.set(d * 0.75, 1.3, 0.56); m.rotation.x = -0.3; S.add(m); return m; });
 
-  let openTo = 0, open = 0, talkUntil = 0, yaw = 0, pitch = 0, close = 0, closeTo = 0;
-  const at = new T.Vector3();
+  let openTo = 0, open = 0, talkUntil = 0, yaw = 0, pitch = 0, close = 0, closeTo = 0, above = 0, aboveTo = 0;
+  const at = new T.Vector3(), down = new T.Vector3(0, TOP, -0.05);
   const size = () => { const { clientWidth: w, clientHeight: h } = canvas.parentElement; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 0.85 ? 70 : w / h < 1.2 ? 62 : 56; cam.updateProjectionMatrix(); };
   const watchSize = new ResizeObserver(size); watchSize.observe(canvas.parentElement); size();
 
@@ -101,17 +101,20 @@ export async function makeStage(canvas) {
     curtain(o) { openTo = o ? 1 : 0; if (still) open = openTo; },
     talk(ms) { talkUntil = performance.now() + ms; },
     lean(v) { closeTo = v; },
+    // look down on the whole table, for large spreads
+    over(v) { aboveTo = v; },
     look(dx, dy) { yaw = T.MathUtils.clamp(yaw + dx, -0.6, 0.6); pitch = T.MathUtils.clamp(pitch + dy, -0.4, 0.3); },
     settle() { yaw = pitch = 0; },
     frame(t, dt) {
-      open = T.MathUtils.damp(open, openTo, 2.6, dt); close = still ? closeTo : T.MathUtils.damp(close, closeTo, 5, dt);
+      open = T.MathUtils.damp(open, openTo, 2.6, dt); close = still ? closeTo : T.MathUtils.damp(close, closeTo, 5, dt); above = still ? aboveTo : T.MathUtils.damp(above, aboveTo, 4, dt);
+      omen.position.x = 0.52 + above * 0.27;
       curtain.forEach((m, i) => { m.position.x = (i ? 1 : -1) * (0.75 + open * 1.6); m.visible = open < 0.985; });
       const speaking = performance.now() < talkUntil && !still && Math.floor(t * 8) % 2 === 0;
       const map = speaking ? talk : !still && t % 4.7 < 0.14 ? blink : idle;
       if (vesper.material.map !== map) vesper.material.map = map;
       if (!still) { hung.forEach((g, i) => { g.rotation.z = Math.sin(t * 0.7 + i * 1.7) * 0.02; }); vesper.rotation.z = Math.sin(t * 0.8) * 0.008; }
-      cam.position.set(0, 1.55 + close * 0.1, 1 - close * 0.2);
-      at.set(Math.sin(yaw) * -1.6, 1 - close * 0.3 + pitch * 1.4, 1 - Math.cos(yaw) * 1.6); cam.lookAt(at); cam.updateMatrixWorld();
+      cam.position.set(0, 1.55 + close * 0.1 + above * 0.42, 1 - close * 0.2 - above * 0.4);
+      at.set(Math.sin(yaw) * -1.6, 1 - close * 0.3 + pitch * 1.4, 1 - Math.cos(yaw) * 1.6); if (above > 0.001) at.lerp(down, above); cam.lookAt(at); cam.updateMatrixWorld();
       R.render(S, cam);
     },
   };
