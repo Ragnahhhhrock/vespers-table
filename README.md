@@ -34,6 +34,10 @@ Next: taught lessons for the larger spreads up to the Celtic Cross, and full gui
 
 Designed for a phone held upright first: the deck sits under your thumb, buttons are along the bottom edge, and cards are as large as the table allows. `ROOM` in `table.js` and `POSES` in `stage.js` hold the upright and wide arrangements. Check any change at 360 by 640 and 390 by 844 before looking at desktop.
 
+## The readmyspread look (preview)
+
+`public/readmyspread.html` runs the same game in the [readmyspread](https://readmyspread.com) design system, with an open reading (question, spread, cards, full reading) alongside the lessons. `js/look.js` picks the look and holds both voices (`w('Vesper', 'plain')`), `scene-theatre.js` and `scene-night.js` are the two sets, `js/reading.js` is the reading, and `css/tokens.css`, `js/music.js`, the fonts and `assets/readmyspread/` are copied from the readmyspread repo. Test it with `PAGE=readmyspread.html node tests/play.mjs read 390 844 8141`.
+
 ## Voice
 
 Vesper follows the tarotgoth voice: dry, not cruel, no exclamation marks, em dashes or emoji, and no predictions.

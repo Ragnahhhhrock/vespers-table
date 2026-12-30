@@ -1,6 +1,7 @@
 // The deck on the table: shuffling, dealing, dragging, turning and holding cards up.
 import * as T from 'three';
-import { TOP, paint, image, still, tall } from './stage.js';
+import { TOP, paint, image, still, tall } from './kit.js';
+import { LOOK } from './look.js';
 
 const CW = 0.15, CH = 0.26, THICK = 0.0025;
 // Where the deck sits and where a spread is fitted. Upright, the deck is under your thumb and cards are as large as the table allows.
@@ -11,11 +12,12 @@ const ROOM = {
 const room = far => ROOM[tall() ? 'tall' : 'wide'][far ? 'far' : 'near'];
 const ease = k => k < 0.5 ? 4 * k ** 3 : 1 - ((-2 * k + 2) ** 3) / 2;
 
-export function makeTable(stage) {
-  const { scene, cam } = stage, geo = new T.BoxGeometry(CW, THICK, CH), edge = new T.MeshLambertMaterial({ color: '#efe6d2' });
-  const backMap = paint(350, 607, (g, w, h) => { g.fillStyle = '#F6ECDA'; g.fillRect(0, 0, w, h); g.fillStyle = '#8E1B2F'; g.fillRect(20, 20, w - 40, h - 40); g.fillStyle = '#F6ECDA';
+export async function makeTable(stage) {
+  const { scene, cam } = stage, geo = new T.BoxGeometry(CW, THICK, CH), edge = new T.MeshLambertMaterial({ color: LOOK.edge });
+  const art = LOOK.back && await image(LOOK.back);
+  const backMap = paint(350, 607, (g, w, h) => { if (art) { g.fillStyle = '#141a38'; g.fillRect(0, 0, w, h); g.drawImage(art, 0, 0, w, h); return; } g.fillStyle = '#F6ECDA'; g.fillRect(0, 0, w, h); g.fillStyle = '#8E1B2F'; g.fillRect(20, 20, w - 40, h - 40); g.fillStyle = '#F6ECDA';
     for (let y = 0; y < 9; y++) for (let x = 0; x < 5; x++) { const a = 55 + x * 60, b = 63 + y * 60; g.beginPath(); g.moveTo(a, b - 22); g.lineTo(a + 15, b); g.lineTo(a, b + 22); g.lineTo(a - 15, b); g.fill(); } });
-  const back = new T.MeshLambertMaterial({ map: backMap }), blank = new T.MeshLambertMaterial({ color: '#F6ECDA' });
+  const back = new T.MeshLambertMaterial({ map: backMap }), blank = new T.MeshLambertMaterial({ color: LOOK.card });
   const tweens = new Set(), faces = new Map();
   const DECK = { x: 0, z: 0 }, seat = far => { [DECK.x, DECK.z] = room(far).deck; }; seat(false);
   let slots = [], cards = [], size = 1, snap = 0.12, plan = null, hidden = false, want = null, drag = null, glowDeck = false, carried = false;
@@ -37,11 +39,11 @@ export function makeTable(stage) {
     return faces.get(card.id);
   }
   // if a scan fails to load the lesson still works with a lettered card
-  const named = card => new T.MeshLambertMaterial({ map: paint(350, 607, (g, w, h) => { g.fillStyle = '#F6ECDA'; g.fillRect(0, 0, w, h); g.strokeStyle = '#8E1B2F'; g.lineWidth = 8; g.strokeRect(20, 20, w - 40, h - 40); g.fillStyle = '#2A1420'; g.font = '34px Ultra, serif'; g.textAlign = 'center'; card.name.split(' ').forEach((t, i) => g.fillText(t, w / 2, 240 + i * 46)); }) });
+  const named = card => new T.MeshLambertMaterial({ map: paint(350, 607, (g, w, h) => { g.fillStyle = LOOK.card; g.fillRect(0, 0, w, h); g.strokeStyle = LOOK.accent; g.lineWidth = 8; g.strokeRect(20, 20, w - 40, h - 40); g.fillStyle = LOOK.ink; g.font = LOOK.font(34); g.textAlign = 'center'; card.name.split(' ').forEach((t, i) => g.fillText(t, w / 2, 240 + i * 46)); }) });
 
   function slotMap(label, hot, crossed) {
-    return paint(300, 520, (g, w, h) => { g.strokeStyle = hot ? '#8E1B2F' : '#B79A8C'; g.lineWidth = hot ? 12 : 7; g.setLineDash([26, 16]); g.strokeRect(12, 12, w - 24, h - 24); if (hot) { g.fillStyle = 'rgba(142,27,47,.12)'; g.fillRect(12, 12, w - 24, h - 24); }
-      if (label) { g.fillStyle = hot ? '#8E1B2F' : '#8A6A6A'; g.textAlign = 'center'; g.font = '130px Ultra, serif'; if (crossed) { g.translate(w / 2, h * 0.14); g.rotate(-Math.PI / 2); g.font = '100px Ultra, serif'; g.fillText(label, 0, 36); } else g.fillText(label, w / 2, h / 2 + 46); } });
+    return paint(300, 520, (g, w, h) => { g.strokeStyle = hot ? LOOK.accent : LOOK.slot; g.lineWidth = hot ? 12 : 7; g.setLineDash([26, 16]); g.strokeRect(12, 12, w - 24, h - 24); if (hot) { g.fillStyle = LOOK.wash; g.fillRect(12, 12, w - 24, h - 24); }
+      if (label) { g.fillStyle = hot ? LOOK.accent : LOOK.label; g.textAlign = 'center'; g.font = LOOK.font(130); if (crossed) { g.translate(w / 2, h * 0.14); g.rotate(-Math.PI / 2); g.font = LOOK.font(100); g.fillText(label, 0, 36); } else g.fillText(label, w / 2, h / 2 + 46); } });
   }
   function clearSlots() { slots.forEach(s => { scene.remove(s.mesh); s.maps.forEach(m => m.dispose()); s.mesh.material.dispose(); }); slots = []; }
 
@@ -57,6 +59,9 @@ export function makeTable(stage) {
     return p => ({ x: a.x + (p.x - mid(xs)) * CW * size, z: a.z - (p.y - mid(ys)) * CW * size });
   }
 
+  // a reversed card is held up reversed
+  const held = c => { const p = stage.holdPose(); return { ...p, rot: [p.rot[0], c.spin, 0] }; };
+
   const api = {
     cards: () => cards,
     // outlines for a spread; numbered or not
@@ -70,7 +75,7 @@ export function makeTable(stage) {
     relayout() {
       seat(!!plan?.fit); settlePile(); if (!plan) return; const spot = fitting(plan.spread, plan.fit);
       slots.forEach((s, i) => { Object.assign(s, spot(plan.spread.positions[i])); s.mesh.position.x = s.x; s.mesh.position.z = s.z; s.mesh.scale.setScalar(size); });
-      cards.forEach(c => { const s = slots[c.slot], held = c.held ? stage.holdPose() : null; if (held) { c.mesh.position.set(held.x, held.y, held.z); c.mesh.rotation.set(...held.rot); } else if (s) { c.mesh.position.set(s.x, TOP + (s.rot ? 0.006 : 0.003), s.z); c.mesh.scale.setScalar(size); } else { const d = deckTop(); c.mesh.position.set(d.x, d.y, d.z); } });
+      cards.forEach(c => { const s = slots[c.slot], p = c.held ? held(c) : null; if (p) { c.mesh.position.set(p.x, p.y, p.z); c.mesh.rotation.set(...p.rot); } else if (s) { c.mesh.position.set(s.x, TOP + (s.rot ? 0.006 : 0.003), s.z); c.mesh.scale.setScalar(size); } else { const d = deckTop(); c.mesh.position.set(d.x, d.y, d.z); } });
     },
     light(i) { slots.forEach((s, j) => { s.mesh.material.map = s.maps[j === i ? 1 : 0]; }); },
     async shuffle(sound) {
@@ -78,23 +83,23 @@ export function makeTable(stage) {
       settlePile();
     },
     // bring the next card out of the deck, face down
-    async ready(card) {
+    async ready(card, reversed = false) {
       const m = new T.Mesh(geo, [edge, edge, blank, back, edge, edge]); m.castShadow = m.receiveShadow = true; const d = deckTop(); m.position.set(d.x, d.y, d.z); m.rotation.set(0, 0.06, Math.PI); scene.add(m);
-      const c = { card, mesh: m, slot: -1, up: false }; cards.push(c); m.material[2] = await faceOf(card); return c;
+      const c = { card, mesh: m, slot: -1, up: false, spin: reversed ? Math.PI : 0 }; cards.push(c); m.material[2] = await faceOf(card); return c;
     },
     // a face-down card with no picture, for the race
-    readyPlain() { const m = new T.Mesh(geo, [edge, edge, blank, back, edge, edge]), d = deckTop(); m.castShadow = m.receiveShadow = true; m.position.set(d.x, d.y, d.z); m.rotation.set(0, 0.06, Math.PI); scene.add(m); m.scale.setScalar(Math.min(1, size)); const c = { card: null, mesh: m, slot: -1, up: false }; cards.push(c); return c; },
+    readyPlain() { const m = new T.Mesh(geo, [edge, edge, blank, back, edge, edge]), d = deckTop(); m.castShadow = m.receiveShadow = true; m.position.set(d.x, d.y, d.z); m.rotation.set(0, 0.06, Math.PI); scene.add(m); m.scale.setScalar(Math.min(1, size)); const c = { card: null, mesh: m, slot: -1, up: false, spin: 0 }; cards.push(c); return c; },
     // hold one card up for the memory game, then slide it back into the deck
     async show(card) { const c = await api.ready(card); c.up = true; await api.hold(c); },
     async putAway() { const c = cards.at(-1); if (!c) return; await move(c.mesh, { ...deckTop(), rot: [0, 0.06, Math.PI] }, 300, 0); scene.remove(c.mesh); cards = cards.filter(x => x !== c); },
     // show the numbered answer after a lost race
     reveal(spread) { cards.forEach(c => scene.remove(c.mesh)); cards = []; api.layOut(spread, true, plan.fit); },
-    async place(c, i, ms) { const s = slots[i]; c.slot = i; await move(c.mesh, { x: s.x, y: TOP + 0.003 + (s.rot ? 0.003 : 0), z: s.z, rot: [0, s.rot, c.up ? 0 : Math.PI], size }, ms, 0.12 * size); },
+    async place(c, i, ms) { const s = slots[i]; c.slot = i; await move(c.mesh, { x: s.x, y: TOP + 0.003 + (s.rot ? 0.003 : 0), z: s.z, rot: [0, s.rot + c.spin, c.up ? 0 : Math.PI], size }, ms, 0.12 * size); },
     home(c) { const d = deckTop(); return move(c.mesh, { ...d, rot: [0, 0.06, Math.PI] }, 300, 0.05); },
     async turn(c) { c.up = true; await move(c.mesh, { x: c.mesh.position.x, y: c.mesh.position.y, z: c.mesh.position.z, rot: [0, c.mesh.rotation.y, 0] }, 520, 0.12); },
     // hold a card up to the player, then lay it back
-    hold(c) { c.held = true; return move(c.mesh, stage.holdPose(), 560, 0); },
-    lay(c) { const s = slots[c.slot]; c.held = false; return move(c.mesh, { x: s.x, y: TOP + 0.003 + (s.rot ? 0.003 : 0), z: s.z, rot: [0, s.rot, 0], size }, 460, 0); },
+    hold(c) { c.held = true; return move(c.mesh, held(c), 560, 0); },
+    lay(c) { const s = slots[c.slot]; c.held = false; return move(c.mesh, { x: s.x, y: TOP + 0.003 + (s.rot ? 0.003 : 0), z: s.z, rot: [0, s.rot + c.spin, 0], size }, 460, 0); },
     async gather() { await Promise.all(cards.map((c, i) => move(c.mesh, { ...deckTop(), rot: [0, 0.06, Math.PI], size: 1 }, 420 + i * 60, 0.08))); api.clear(); },
     clear() { drag = null; want = null; tweens.clear(); cards.forEach(c => scene.remove(c.mesh)); cards = []; clearSlots(); size = 1; plan = null; hidden = false; seat(false); settlePile(); glowDeck = false; },
 
@@ -120,10 +125,12 @@ export function makeTable(stage) {
     hot(e) { aim(e); if (!want) return false; const l = want.type === 'deck' ? pile : want.type === 'turn' ? [want.card.mesh] : [want.card.mesh, ...pile, ...slots.map(s => s.mesh)]; return !!hits(l); },
     dragging: () => !!drag,
     frame(t) {
-      const now = performance.now(), held = drag || carried;
+      const now = performance.now(), busy = drag || carried;
+      // the view changes size with the words below it, so a held card keeps up
+      if (!tweens.size) for (const c of cards) if (c.held) { const p = held(c); c.mesh.position.set(p.x, p.y, p.z); c.mesh.rotation.set(...p.rot); }
       for (const w of [...tweens]) { const k = Math.min(1, (now - w.t0) / w.ms); w.step(k); if (k === 1) { tweens.delete(w); w.done(); } }
-      const lift = glowDeck && !still && !tweens.size ? (Math.sin(t * 3.4) + 1) * 0.004 : 0, m = want?.type === 'place' && !held ? want.card.mesh : pile.at(-1);
-      if (glowDeck && !tweens.size && !held) m.position.y = (m === pile.at(-1) ? m.userData.home.y : deckTop().y) + lift;
+      const lift = glowDeck && !still && !tweens.size ? (Math.sin(t * 3.4) + 1) * 0.004 : 0, m = want?.type === 'place' && !busy ? want.card.mesh : pile.at(-1);
+      if (glowDeck && !tweens.size && !busy) m.position.y = (m === pile.at(-1) ? m.userData.home.y : deckTop().y) + lift;
     },
     // screen position of a table point, for tests
     screen(what) { const v = what === 'deck' ? new T.Vector3(DECK.x, TOP + 0.05, DECK.z) : new T.Vector3(slots[what].x, TOP, slots[what].z); v.project(cam); const r = document.getElementById('c').getBoundingClientRect(); return [r.left + (v.x + 1) / 2 * r.width, r.top + (1 - v.y) / 2 * r.height]; },

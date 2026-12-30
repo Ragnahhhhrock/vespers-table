@@ -1,15 +1,15 @@
-// Plays the game in headless Chrome. Usage: node tests/play.mjs <lessons|practice|memory|race|shots> <width> <height> <port>
-// Set CHROME to the browser path if it is not /usr/bin/google-chrome.
+// Plays the game in headless Chrome. Usage: node tests/play.mjs <lessons|practice|memory|race|read|shots> <width> <height> <port>
+// Set PAGE=readmyspread.html to play that look; `read` mode needs it. Set CHROME to the browser path if it is not /usr/bin/google-chrome.
 import puppeteer from 'puppeteer-core';
 import http from 'http'; import fs from 'fs';
-const [,,mode,W,H,port]=process.argv; const mime={html:'text/html',js:'text/javascript',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webmanifest:'application/manifest+json',css:'text/css',json:'application/json',woff2:'font/woff2'};
+const [,,mode,W,H,port]=process.argv; const mime={html:'text/html',js:'text/javascript',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webmanifest:'application/manifest+json',css:'text/css',txt:'text/plain',json:'application/json',woff2:'font/woff2'};
 const s=http.createServer((q,r)=>{const f='./public'+(q.url.split(/[?#]/)[0].replace(/\/$/,'/index.html'));if(!fs.existsSync(f)){r.writeHead(404).end();return}r.writeHead(200,{'content-type':mime[f.split('.').pop()]});r.end(fs.readFileSync(f))}).listen(+port);
 const b=await puppeteer.launch({executablePath:process.env.CHROME??'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const g=await b.newPage(); await g.setViewport({width:+W,height:+H,deviceScaleFactor:mode=='shots'?1:0.5});
 if(mode!='shots') await g.emulateMediaFeatures([{name:'prefers-reduced-motion',value:'reduce'}]);
 let errs=0; g.on('pageerror',e=>{errs++;console.log('ERR',e.message)}); g.on('console',m=>{if(m.type()=='error')console.log('console',m.text())}); g.on('response',r=>{if(r.status()>=400)console.log(r.status(),r.url())});
 if(mode=='shots') fs.mkdirSync('shots',{recursive:true}); const T0=Date.now(), sleep=ms=>new Promise(r=>setTimeout(r,ms));
-await g.goto(`http://localhost:${port}/`); await g.waitForFunction(()=>!document.getElementById('b-start').disabled,{timeout:30000});
+await g.goto(`http://localhost:${port}/${process.env.PAGE??''}`); await g.waitForFunction(()=>!document.getElementById('b-start').disabled,{timeout:30000});
 let n=0; const shot=async t=>{ if(mode=='shots') await g.screenshot({path:`shots/p-${W}-${n++}-${t}.png`}) };
 await shot('title'); await g.click('#b-start'); 
 const state=()=>g.evaluate(()=>({line:document.getElementById('line').textContent,head:document.getElementById('head').hidden?'':document.getElementById('head').textContent,acts:[...document.querySelectorAll('#acts button')].map(b=>b.textContent),over:document.getElementById('panel').scrollHeight-document.getElementById('panel').clientHeight}));
@@ -29,7 +29,7 @@ try{
  if(mode=='shots'){ await lesson(process.env.L??'Lesson 1'); }
  else if(mode=='lessons'){ await lesson('Lesson 1',0,{i:0}); await lesson('Lesson 2',0,{i:0,wrong:true}); console.log(x.acts, await g.evaluate(()=>localStorage['tarot-trainer']));
    // leave midway then restart
-   await click(0); x=await settle(x); await g.click('#b-leave'); x=await settle(x); console.log('left:',x.line); await lesson('Lesson 1'); }
+   await click(x.acts.findIndex(a=>a.startsWith('Lesson 1'))); x=await settle(x); await g.click('#b-leave'); x=await settle(x); console.log('left:',x.line); await lesson('Lesson 1'); }
  else if(mode=='memory'){
    const find=async(label)=>{const i=x.acts.findIndex(a=>a.startsWith(label)); if(i<0) throw new Error('no '+label+JSON.stringify(x.acts)); const o=x; await click(i); x=await settle(o)};
    await find('Memory game'); await find('Wands'); let miss=0,asked=0;
@@ -38,6 +38,16 @@ try{
      else { const o=x; await click(0); x=await settle(o); } }
    console.log(x.head,'|',x.line,'| asked',asked,'missed',miss,'overflow',over); if(asked!==10+miss) throw new Error('missed cards should come back once'); if(x.head!==`${10-miss} of 10`) throw new Error('score '+x.head);
    console.log(await g.evaluate(()=>localStorage['tarot-trainer'])); await find('Back to the sets'); console.log(x.acts); }
+ else if(mode=='read'){
+   const names=await g.evaluate(()=>['one-card','three-card','situation-action-outcome','mind-body-spirit','two-path','relationship','horseshoe','celtic-cross'].map(i=>tarot.spreads.find(s=>s.id===i)).map(s=>[s.name,s.positions.length]));
+   const tap=async t=>{const i=x.acts.findIndex(a=>a.startsWith(t)); if(i<0) throw new Error('no '+t+JSON.stringify(x)); const o=x; await click(i); x=await settle(o); over=Math.max(over,x.over)};
+   await tap('Read my cards');
+   for(const [k,[name,n]] of names.entries()){ await tap(k%2?'No question':'What am I'); await tap(name); await tap('Shuffle');
+     for(let i=0;i<n;i++){ const o=x; await sleep(60); await g.mouse.click(...await g.evaluate(i=>tarot.table.screen(i),i)); x=await settle(o); }
+     for(let i=0;i<n;i++){ await tap('Turn the card'); if(!(await g.evaluate(i=>tarot.table.cards()[i].held,i))) throw new Error('card not held up'); if(i===n-1){ await click(0); await g.waitForFunction(()=>!document.getElementById('sheet').hidden,{timeout:4000}); } else await tap('Next card'); }
+     const r=await g.evaluate(()=>({n:document.querySelectorAll('.reading__card').length,verdict:document.querySelector('.reading__verdict').textContent,reversed:document.querySelectorAll('.reading__card img.reversed').length,blank:[...document.querySelectorAll('.reading__card p')].filter(p=>!p.textContent.trim()).length,wide:document.getElementById('sheet').scrollWidth-document.getElementById('sheet').clientWidth}));
+     console.log(name,JSON.stringify(r)); if(r.n!==n||r.blank||r.wide>0) errs++; await g.click('#b-again'); x=await state(); if(!(await g.evaluate(()=>document.getElementById('sheet').hidden))) throw new Error('sheet stayed open'); }
+   console.log('overflow',over); }
  else if(mode=='race'){
    const all=await g.evaluate(()=>tarot.spreads.filter(s=>s.positions.length>1).map(s=>({id:s.id,name:s.name,n:s.positions.length})));
    const only=process.env.ONLY?.split(','); const run=all.filter(s=>!only||only.includes(s.id));

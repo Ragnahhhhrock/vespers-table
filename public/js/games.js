@@ -1,4 +1,5 @@
 // The two tests: a card memory game and laying spreads against the clock.
+import { w } from './look.js';
 const ROUND = 10, KNOWN = 2;             // cards per round; correct answers in a row before a card counts as known
 const SETS = [
   ['major', 'Major arcana', c => c.arcana === 'major'], ['wands', 'Wands', c => c.suit === 'wands'], ['cups', 'Cups', c => c.suit === 'cups'],
@@ -10,7 +11,7 @@ const overlap = (a, b) => a.keywords.some(k => b.keywords.includes(k));
 // ---------- memory game ----------
 export function memoryMenu(g) {
   const known = g.store.read().known ?? {};
-  g.panel({ line: 'I hold up a card, you tell me what it means. Miss one and it comes back. Pick a set.', acts: [
+  g.panel({ line: w('I hold up a card, you tell me what it means. Miss one and it comes back. Pick a set.', 'See a card and choose what it means. A missed card comes back in the same round.'), acts: [
     ...SETS.map(([id, name, test]) => { const cs = g.deck.filter(test), n = cs.filter(c => (known[c.id] ?? 0) >= KNOWN).length; return { text: `${name}: ${n} of ${cs.length} known`, go: () => g.begin(name, h => memory(g, h, id, cs), () => null) }; }),
     { text: 'Back', go: () => g.menu() }] });
 }
@@ -41,7 +42,7 @@ async function memory(g, h, set, cards) {
   }
   g.stage.lean(0);
   const bests = { ...(g.store.read().memoryBest ?? {}) }, record = right > (bests[set] ?? 0); if (record) { bests[set] = right; g.store.write({ memoryBest: bests }); }
-  const verdict = right === total ? 'All of them. Omen blinked, which is applause.' : right >= total * 0.7 ? 'Respectable. The ones you missed will be back.' : 'A start. The cards you missed come up first next time.';
+  const verdict = right === total ? w('All of them. Omen blinked, which is applause.', 'All of them right.') : right >= total * 0.7 ? w('Respectable. The ones you missed will be back.', 'Most of them right. The ones you missed will come back.') : 'A start. The cards you missed come up first next time.';
   await h.step(ok => g.panel({ head: `${right} of ${total}`, keys: record ? 'Your best round on this set' : `Best on this set: ${bests[set] ?? 0}`, line: `${verdict}${missed.length ? ` Look again at ${missed.slice(0, 4).map(c => c.name).join(', ')}.` : ''}`, acts: [{ text: 'Another round', main: true, go: () => g.begin(SETS.find(s => s[0] === set)[1], x => memory(g, x, set, cards), () => null) }, { text: 'Back to the sets', main: false, go: () => { ok(); g.leaveTo(() => memoryMenu(g)); } }] }));
 }
 
@@ -53,7 +54,7 @@ export function openLevel(spreads, race) { let l = 1; while (l < 5 && spreads.so
 
 export function raceMenu(g, line) {
   const race = g.store.read().race ?? {}, open = openLevel(raceable(g), race), list = raceable(g).filter(s => s.level <= open).sort((a, b) => b.level - a.level);   // newest first, so they are in reach on a phone
-  g.panel({ line: line ?? (open < 5 ? 'I show you a layout and its order. Then you lay it, against the clock. Finish one of the hardest here to open bigger ones.' : 'Every layout is open. Show off.'), acts: [
+  g.panel({ line: line ?? (open < 5 ? w('I show you a layout and its order. Then you lay it, against the clock. Finish one of the hardest here to open bigger ones.', 'Learn a layout and its order, then lay it against the clock. Finish one from the top set to open larger spreads.') : w('Every layout is open. Show off.', 'Every layout is open.')), acts: [
     ...list.map(s => ({ text: `${s.name}${race[s.id] ? `: ${secs(Math.min(...Object.values(race[s.id])))}` : ''}`, main: s.level === open && !race[s.id], go: () => study(g, s) })), { text: 'Back', go: () => g.menu() }] });
 }
 function study(g, spread) {
@@ -70,7 +71,7 @@ async function race(g, h, spread, blind) {
   g.table.layOut(spread, false, true, blind); g.table.light(-1);
   // with no outlines the first card is laid for you, so there is something to measure from
   let start = 0; if (blind) { const c = g.table.readyPlain(); g.sound.flick(); await h.live(g.table.place(c, 0, 420)); start = 1; }
-  for (const w of ['Ready', 'Steady']) { g.panel({ head: w, line: blind ? 'Card 1 is down. Drag or tap to place the rest where they belong.' : 'Drag each card, or tap the outline it belongs on.', acts: [] }); await h.live(g.wait(750)); }
+  for (const word of ['Ready', 'Steady']) { g.panel({ head: word, line: blind ? 'Card 1 is down. Drag or tap to place the rest where they belong.' : 'Drag each card, or tap the outline it belongs on.', acts: [] }); await h.live(g.wait(750)); }
   let mistakes = 0, over = false; const t0 = performance.now(), used = () => (performance.now() - t0) / 1000 + mistakes * PENALTY;
   const finished = await h.step(ok => {
     const clock = setInterval(() => { if (!h.alive() || over) { clearInterval(clock); return; } const left = max - used(); g.clock(Math.max(0, left)); if (left <= 0) { over = true; g.table.expect(null); ok(false); } }, 100);
@@ -88,6 +89,6 @@ async function race(g, h, spread, blind) {
   if (finished) { g.sound.good(); await h.live(g.wait(400)); }
   else { g.sound.no(); g.table.reveal(spread); }
   const opened = openLevel(raceable(g), all) > before;
-  const line = !finished ? 'The clock wins this one. The right order is on the table, so have a look before you go again.' : `${mistakes ? `${mistakes === 1 ? 'One slip' : `${mistakes} slips`}, already counted in the time.` : 'No slips.'} ${opened ? 'That opens the next set of layouts.' : blind ? 'From memory, too. I am almost impressed.' : 'Now try it from memory.'}`;
+  const line = !finished ? w('The clock wins this one. The right order is on the table, so have a look before you go again.', 'Time ran out. The right order is on the table, so have a look before you go again.') : `${mistakes ? `${mistakes === 1 ? 'One slip' : `${mistakes} slips`}, already counted in the time.` : 'No slips.'} ${opened ? 'That opens the next set of layouts.' : blind ? w('From memory, too. I am almost impressed.', 'Laid from memory.') : 'Now try it from memory.'}`;
   await h.step(ok => g.panel({ head: finished ? secs(time) : 'Out of time', keys: finished ? (record ? `Your best ${blind ? 'from memory' : 'on the outlines'}` : `Best: ${secs(old)}`) : '', line, acts: [{ text: 'Go again', main: true, go: () => study(g, spread) }, { text: 'Choose a layout', main: false, go: () => { ok(); g.leaveTo(() => raceMenu(g)); } }] }));
 }
