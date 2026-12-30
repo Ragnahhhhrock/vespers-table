@@ -1,0 +1,850 @@
+[
+ {
+  "id": "one-card",
+  "name": "One card",
+  "level": 1,
+  "source": "the-one-card-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "The question",
+    "asks": "What should I keep in mind?",
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "three-card",
+  "name": "Past, present, next",
+  "level": 1,
+  "source": "the-three-card-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "Past",
+    "asks": "Background and influences that shaped the situation",
+    "x": -1.4,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "Present",
+    "asks": "Where things stand now, and what is most active",
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "Next",
+    "asks": "A direction to consider if things carry on as they are",
+    "x": 1.4,
+    "y": 0,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "situation-action-outcome",
+  "name": "Situation, action, outcome",
+  "level": 1,
+  "source": "the-three-card-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "Situation",
+    "asks": "What is going on",
+    "x": -1.4,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "Action",
+    "asks": "What you might do",
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "Outcome",
+    "asks": "What could follow",
+    "x": 1.4,
+    "y": 0,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "yes-or-no",
+  "name": "Yes or no",
+  "level": 2,
+  "source": "the-yes-or-no-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "The case for yes",
+    "asks": "What speaks in favour of going ahead?",
+    "x": -1.4,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "The case against",
+    "asks": "What gives you pause?",
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "What tips the balance",
+    "asks": "What might decide it for you?",
+    "x": 1.4,
+    "y": 0,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "mind-body-spirit",
+  "name": "Mind, body and spirit",
+  "level": 2,
+  "source": "the-mind-body-and-spirit-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "Mind",
+    "asks": "What is taking up headspace",
+    "x": -0.9,
+    "y": -0.95,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "Body",
+    "asks": "Energy, routines and the practical side of daily life",
+    "x": 0.9,
+    "y": -0.95,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "Spirit",
+    "asks": "Values, hopes and sense of direction",
+    "x": 0,
+    "y": 0.95,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "two-path",
+  "name": "Two-path decision",
+  "level": 3,
+  "source": "the-two-path-decision-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "The situation",
+    "asks": "Where you stand now",
+    "x": 0,
+    "y": 1.9,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "What path A offers",
+    "asks": "Possible benefits of the first option",
+    "x": -1.6,
+    "y": 0.95,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "What path A asks",
+    "asks": "The effort, cost or change it involves",
+    "x": -1.6,
+    "y": -0.95,
+    "rot": 0
+   },
+   {
+    "order": 4,
+    "label": "What path B offers",
+    "asks": "Possible benefits of the second option",
+    "x": 1.6,
+    "y": 0.95,
+    "rot": 0
+   },
+   {
+    "order": 5,
+    "label": "What path B asks",
+    "asks": "The effort, cost or change it involves",
+    "x": 1.6,
+    "y": -0.95,
+    "rot": 0
+   },
+   {
+    "order": 6,
+    "label": "Advice",
+    "asks": "A perspective to take into your decision",
+    "x": 0,
+    "y": -1.9,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "pyramid",
+  "name": "Pyramid",
+  "level": 3,
+  "source": "the-pyramid-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "What is happening",
+    "asks": "The honest picture of the situation",
+    "x": -1.4,
+    "y": -1.8,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "What is in the way",
+    "asks": "The obstacle, habit or worry",
+    "x": 0,
+    "y": -1.8,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "What helps",
+    "asks": "A strength, resource or support you have",
+    "x": 1.4,
+    "y": -1.8,
+    "rot": 0
+   },
+   {
+    "order": 4,
+    "label": "What you can do",
+    "asks": "A practical step within your control",
+    "x": -0.7,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 5,
+    "label": "What to let go",
+    "asks": "A pattern that may no longer serve you",
+    "x": 0.7,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 6,
+    "label": "Likely direction",
+    "asks": "Where things may head as they are",
+    "x": 0,
+    "y": 1.8,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "horseshoe",
+  "name": "Horseshoe",
+  "level": 3,
+  "source": "the-horseshoe-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "Past",
+    "asks": "What led up to the situation",
+    "x": -3.6,
+    "y": -1.9,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "Present",
+    "asks": "Where things stand now",
+    "x": -2.8,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "Hidden influences",
+    "asks": "What is working beneath the surface",
+    "x": -1.5,
+    "y": 1.5,
+    "rot": 0
+   },
+   {
+    "order": 4,
+    "label": "You and obstacles",
+    "asks": "Your stance, and what is in your way",
+    "x": 0,
+    "y": 2,
+    "rot": 0
+   },
+   {
+    "order": 5,
+    "label": "Others and surroundings",
+    "asks": "People and circumstances around you",
+    "x": 1.5,
+    "y": 1.5,
+    "rot": 0
+   },
+   {
+    "order": 6,
+    "label": "Advice",
+    "asks": "An approach to consider",
+    "x": 2.8,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 7,
+    "label": "Likely outcome",
+    "asks": "Where it may head if things continue",
+    "x": 3.6,
+    "y": -1.9,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "relationship",
+  "name": "Relationship",
+  "level": 3,
+  "source": "the-relationship-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "You",
+    "asks": "How you are showing up",
+    "x": -1.6,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "The other person",
+    "asks": "How they may be showing up, as you see it",
+    "x": 1.6,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "The connection",
+    "asks": "The quality of the bond itself",
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 4,
+    "label": "What brings you together",
+    "asks": "Shared values, interests or needs",
+    "x": 0,
+    "y": 1.85,
+    "rot": 0
+   },
+   {
+    "order": 5,
+    "label": "What is challenging",
+    "asks": "Friction, misunderstanding or difference",
+    "x": 0,
+    "y": -1.85,
+    "rot": 0
+   },
+   {
+    "order": 6,
+    "label": "What could help",
+    "asks": "Something that might ease things",
+    "x": -0.8,
+    "y": -3.7,
+    "rot": 0
+   },
+   {
+    "order": 7,
+    "label": "Where it may head",
+    "asks": "A direction to consider, not a verdict",
+    "x": 0.8,
+    "y": -3.7,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "moon-phase",
+  "name": "Moon phase",
+  "level": 4,
+  "source": "the-moon-phase-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "New moon",
+    "asks": "What are you beginning?",
+    "x": 0.0,
+    "y": 3.0,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "Waxing crescent",
+    "asks": "What is the earliest action you could take?",
+    "x": 2.12,
+    "y": 2.12,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "First quarter",
+    "asks": "What needs a choice?",
+    "x": 3.0,
+    "y": 0.0,
+    "rot": 0
+   },
+   {
+    "order": 4,
+    "label": "Waxing gibbous",
+    "asks": "What could be adjusted?",
+    "x": 2.12,
+    "y": -2.12,
+    "rot": 0
+   },
+   {
+    "order": 5,
+    "label": "Full moon",
+    "asks": "What has come into the light?",
+    "x": 0.0,
+    "y": -3.0,
+    "rot": 0
+   },
+   {
+    "order": 6,
+    "label": "Waning gibbous",
+    "asks": "What could you pass on?",
+    "x": -2.12,
+    "y": -2.12,
+    "rot": 0
+   },
+   {
+    "order": 7,
+    "label": "Last quarter",
+    "asks": "What is ready to be set down?",
+    "x": -3.0,
+    "y": -0.0,
+    "rot": 0
+   },
+   {
+    "order": 8,
+    "label": "Waning crescent",
+    "asks": "What needs quiet before a new cycle?",
+    "x": -2.12,
+    "y": 2.12,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "celtic-cross",
+  "name": "Celtic Cross",
+  "level": 5,
+  "source": "the-celtic-cross-tarot-spread-explained",
+  "positions": [
+   {
+    "order": 1,
+    "label": "Heart of the matter",
+    "asks": "What the situation is really about",
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "Crossing",
+    "asks": "What complicates or opposes it",
+    "x": 0,
+    "y": 0,
+    "rot": 90
+   },
+   {
+    "order": 3,
+    "label": "Foundation",
+    "asks": "The ground the situation grew from",
+    "x": 0,
+    "y": -1.9,
+    "rot": 0
+   },
+   {
+    "order": 4,
+    "label": "Recent past",
+    "asks": "What has just passed",
+    "x": -1.9,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 5,
+    "label": "Crown",
+    "asks": "What you are reaching for",
+    "x": 0,
+    "y": 1.9,
+    "rot": 0
+   },
+   {
+    "order": 6,
+    "label": "Near future",
+    "asks": "What is coming into view",
+    "x": 1.9,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 7,
+    "label": "You",
+    "asks": "How you are meeting the situation",
+    "x": 3.8,
+    "y": -2.7,
+    "rot": 0
+   },
+   {
+    "order": 8,
+    "label": "Surroundings",
+    "asks": "People, circumstances or expectations around you",
+    "x": 3.8,
+    "y": -0.9,
+    "rot": 0
+   },
+   {
+    "order": 9,
+    "label": "Hopes and fears",
+    "asks": "What you wish for and are wary of",
+    "x": 3.8,
+    "y": 0.9,
+    "rot": 0
+   },
+   {
+    "order": 10,
+    "label": "Outcome",
+    "asks": "Where things may lead if the pattern continues",
+    "x": 3.8,
+    "y": 2.7,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "tree-of-life",
+  "name": "Tree of Life",
+  "level": 5,
+  "source": "the-tree-of-life-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "Crown",
+    "asks": "What is the highest aim here?",
+    "x": 0,
+    "y": 4.5,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "Wisdom",
+    "asks": "What is the drive behind it?",
+    "x": 1.6,
+    "y": 3.4,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "Understanding",
+    "asks": "What structure does it need?",
+    "x": -1.6,
+    "y": 3.4,
+    "rot": 0
+   },
+   {
+    "order": 4,
+    "label": "Mercy",
+    "asks": "Where is there room to grow?",
+    "x": 1.6,
+    "y": 1.2,
+    "rot": 0
+   },
+   {
+    "order": 5,
+    "label": "Severity",
+    "asks": "What limits or discipline apply?",
+    "x": -1.6,
+    "y": 1.2,
+    "rot": 0
+   },
+   {
+    "order": 6,
+    "label": "Beauty",
+    "asks": "What brings balance?",
+    "x": 0,
+    "y": 0,
+    "rot": 0
+   },
+   {
+    "order": 7,
+    "label": "Victory",
+    "asks": "What persistence and desire are at work?",
+    "x": 1.6,
+    "y": -1.2,
+    "rot": 0
+   },
+   {
+    "order": 8,
+    "label": "Glory",
+    "asks": "How are thought and communication involved?",
+    "x": -1.6,
+    "y": -1.2,
+    "rot": 0
+   },
+   {
+    "order": 9,
+    "label": "Foundation",
+    "asks": "What habits sit underneath?",
+    "x": 0,
+    "y": -2.4,
+    "rot": 0
+   },
+   {
+    "order": 10,
+    "label": "Kingdom",
+    "asks": "What does the practical present look like?",
+    "x": 0,
+    "y": -4.3,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "twelve-house",
+  "name": "Astrological twelve houses",
+  "level": 5,
+  "source": "the-astrological-twelve-house-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "Self",
+    "asks": "How you see yourself",
+    "x": -4.4,
+    "y": 0.0,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "Money and values",
+    "asks": "What you earn, own and care about",
+    "x": -3.81,
+    "y": -2.2,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "Communication",
+    "asks": "Everyday conversation, writing and learning",
+    "x": -2.2,
+    "y": -3.81,
+    "rot": 0
+   },
+   {
+    "order": 4,
+    "label": "Home and roots",
+    "asks": "Family, place and where you feel grounded",
+    "x": -0.0,
+    "y": -4.4,
+    "rot": 0
+   },
+   {
+    "order": 5,
+    "label": "Creativity and play",
+    "asks": "Hobbies, joy and self-expression",
+    "x": 2.2,
+    "y": -3.81,
+    "rot": 0
+   },
+   {
+    "order": 6,
+    "label": "Daily routines",
+    "asks": "Habits, tasks and ordinary days",
+    "x": 3.81,
+    "y": -2.2,
+    "rot": 0
+   },
+   {
+    "order": 7,
+    "label": "Partnerships",
+    "asks": "Close one-to-one relationships",
+    "x": 4.4,
+    "y": -0.0,
+    "rot": 0
+   },
+   {
+    "order": 8,
+    "label": "Shared resources and change",
+    "asks": "What is held jointly, and deeper transitions",
+    "x": 3.81,
+    "y": 2.2,
+    "rot": 0
+   },
+   {
+    "order": 9,
+    "label": "Learning and travel",
+    "asks": "Study, beliefs and widening your view",
+    "x": 2.2,
+    "y": 3.81,
+    "rot": 0
+   },
+   {
+    "order": 10,
+    "label": "Work and public life",
+    "asks": "Career, reputation and long-term aims",
+    "x": 0.0,
+    "y": 4.4,
+    "rot": 0
+   },
+   {
+    "order": 11,
+    "label": "Friends and community",
+    "asks": "Groups, networks and shared hopes",
+    "x": -2.2,
+    "y": 3.81,
+    "rot": 0
+   },
+   {
+    "order": 12,
+    "label": "Rest and the unseen",
+    "asks": "Solitude, recovery and what sits below",
+    "x": -3.81,
+    "y": 2.2,
+    "rot": 0
+   }
+  ]
+ },
+ {
+  "id": "year-ahead",
+  "name": "Year ahead",
+  "level": 5,
+  "source": "the-year-ahead-tarot-spread",
+  "positions": [
+   {
+    "order": 1,
+    "label": "Theme",
+    "asks": "A lens for the whole year",
+    "x": 0,
+    "y": 2.6,
+    "rot": 0
+   },
+   {
+    "order": 2,
+    "label": "January",
+    "asks": "What to focus on this month",
+    "x": -3.0,
+    "y": 0.6,
+    "rot": 0
+   },
+   {
+    "order": 3,
+    "label": "February",
+    "asks": "What to focus on this month",
+    "x": -1.8,
+    "y": 0.6,
+    "rot": 0
+   },
+   {
+    "order": 4,
+    "label": "March",
+    "asks": "What to focus on this month",
+    "x": -0.6,
+    "y": 0.6,
+    "rot": 0
+   },
+   {
+    "order": 5,
+    "label": "April",
+    "asks": "What to focus on this month",
+    "x": 0.6,
+    "y": 0.6,
+    "rot": 0
+   },
+   {
+    "order": 6,
+    "label": "May",
+    "asks": "What to focus on this month",
+    "x": 1.8,
+    "y": 0.6,
+    "rot": 0
+   },
+   {
+    "order": 7,
+    "label": "June",
+    "asks": "What to focus on this month",
+    "x": 3.0,
+    "y": 0.6,
+    "rot": 0
+   },
+   {
+    "order": 8,
+    "label": "July",
+    "asks": "What to focus on this month",
+    "x": -3.0,
+    "y": -1.3,
+    "rot": 0
+   },
+   {
+    "order": 9,
+    "label": "August",
+    "asks": "What to focus on this month",
+    "x": -1.8,
+    "y": -1.3,
+    "rot": 0
+   },
+   {
+    "order": 10,
+    "label": "September",
+    "asks": "What to focus on this month",
+    "x": -0.6,
+    "y": -1.3,
+    "rot": 0
+   },
+   {
+    "order": 11,
+    "label": "October",
+    "asks": "What to focus on this month",
+    "x": 0.6,
+    "y": -1.3,
+    "rot": 0
+   },
+   {
+    "order": 12,
+    "label": "November",
+    "asks": "What to focus on this month",
+    "x": 1.8,
+    "y": -1.3,
+    "rot": 0
+   },
+   {
+    "order": 13,
+    "label": "December",
+    "asks": "What to focus on this month",
+    "x": 3.0,
+    "y": -1.3,
+    "rot": 0
+   }
+  ]
+ }
+]

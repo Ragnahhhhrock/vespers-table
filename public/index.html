@@ -1,0 +1,22 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Vesper's Table</title>
+<meta name="claude:search" content="A first-person 3D game that teaches tarot reading on a paper toy theatre stage. Vesper, a goth guide, shows you the one-card and three-card spreads, then you shuffle, deal, turn and read the cards yourself with the 1909 Rider-Waite-Smith deck. A tarot trainer or card reading tutorial.">
+<meta name="description" content="Vesper's Table is a 3D game that teaches you to read tarot on a paper toy theatre stage, one spread at a time.">
+<meta name="theme-color" content="#8E1B2F">
+<link rel="stylesheet" href="app.css">
+</head>
+<body class="closed">
+<main id="stage">
+  <canvas id="c" tabindex="-1" aria-label="A paper theatre with a card table. Every move can also be made with the buttons below."></canvas>
+  <section id="title"><h1>Vesper's Table</h1><p>Learn tarot from someone unimpressed.</p><button id="b-start" class="main" disabled>Setting the stage</button></section>
+  <header id="bar" hidden><strong id="where"></strong><button id="b-sound" aria-pressed="true">Sound on</button><button id="b-leave">Leave the table</button></header>
+</main>
+<section id="panel" hidden>
+  <div id="words"><h2 id="head" hidden></h2><p id="keys" hidden></p><p id="line" aria-live="polite"></p></div>
+  <div id="acts"></div>
+</section>
+<script type="importmap">{"imports":{"three":"./vendor/three.module.min.js"}}</script>
+<script type="module" src="js/main.js"></script>
+</body></html>

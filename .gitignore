@@ -1,0 +1,6 @@
+node_modules/
+scans/
+shots/
+.DS_Store
+.env
+.dev.vars

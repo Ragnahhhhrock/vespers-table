@@ -1,0 +1,1311 @@
+[
+ {
+  "id": "the-fool",
+  "name": "The Fool",
+  "arcana": "major",
+  "number": 0,
+  "numeral": "0",
+  "keywords": [
+   "new beginnings",
+   "trust",
+   "openness",
+   "risk"
+  ],
+  "upright": "The Fool stands at the start, number zero, about to step forward. It often asks what you would do if you were not afraid of getting it wrong.",
+  "reversed": "It can suggest hesitation, recklessness or a leap taken without looking.",
+  "source": "the-fool-to-the-hierophant-tarot-card-meanings"
+ },
+ {
+  "id": "the-magician",
+  "name": "The Magician",
+  "arcana": "major",
+  "number": 1,
+  "numeral": "I",
+  "keywords": [
+   "skill",
+   "focus",
+   "resourcefulness",
+   "action"
+  ],
+  "upright": "The Magician has what is needed on the table in front of them. It points to using your tools and turning an idea into something real.",
+  "reversed": "It may suggest scattered energy, unused talent or a gap between plan and follow-through.",
+  "source": "the-fool-to-the-hierophant-tarot-card-meanings"
+ },
+ {
+  "id": "the-high-priestess",
+  "name": "The High Priestess",
+  "arcana": "major",
+  "number": 2,
+  "numeral": "II",
+  "keywords": [
+   "intuition",
+   "stillness",
+   "the unspoken",
+   "inner knowing"
+  ],
+  "upright": "This card invites you to listen before acting and to notice what is not being said.",
+  "reversed": "It can point to ignored instincts, secrets or feeling disconnected from your own sense of things.",
+  "source": "the-fool-to-the-hierophant-tarot-card-meanings"
+ },
+ {
+  "id": "the-empress",
+  "name": "The Empress",
+  "arcana": "major",
+  "number": 3,
+  "numeral": "III",
+  "keywords": [
+   "nurture",
+   "abundance",
+   "creativity",
+   "comfort"
+  ],
+  "upright": "The Empress is associated with growth, care and the senses. It often relates to creating conditions in which something can thrive.",
+  "reversed": "It can suggest overgiving, neglecting your own needs or a creative block.",
+  "source": "the-fool-to-the-hierophant-tarot-card-meanings"
+ },
+ {
+  "id": "the-emperor",
+  "name": "The Emperor",
+  "arcana": "major",
+  "number": 4,
+  "numeral": "IV",
+  "keywords": [
+   "structure",
+   "authority",
+   "stability",
+   "boundaries"
+  ],
+  "upright": "The Emperor is about order, planning and taking responsibility. It can ask where a clear framework would help.",
+  "reversed": "It may point to rigidity, control or a lack of structure.",
+  "source": "the-fool-to-the-hierophant-tarot-card-meanings"
+ },
+ {
+  "id": "the-hierophant",
+  "name": "The Hierophant",
+  "arcana": "major",
+  "number": 5,
+  "numeral": "V",
+  "keywords": [
+   "tradition",
+   "teaching",
+   "shared values",
+   "convention"
+  ],
+  "upright": "The Hierophant relates to institutions, learning handed down and belonging to a group. It can invite you to ask which rules you follow and why.",
+  "reversed": "It may suggest questioning convention or choosing your own path. If you are new to the major arcana, it can help to draw one of these six each morning for a week and write down what you notice in the image before you look up a meaning. Your own first impression is often the most memorable way to learn a card, and you can compare it with the keywords afterwards.",
+  "source": "the-fool-to-the-hierophant-tarot-card-meanings"
+ },
+ {
+  "id": "the-lovers",
+  "name": "The Lovers",
+  "arcana": "major",
+  "inSpread": "Look at which choice the card is putting in front of you, not only at who the lovers might be.",
+  "number": 6,
+  "numeral": "VI",
+  "keywords": [
+   "choice",
+   "values",
+   "union",
+   "alignment"
+  ],
+  "upright": "In the RWS version, two figures stand beneath an angel. The card is often linked to romance, but many readers see it as more about choices that express who you are. It asks what you value and whether your actions match. In a relationship spread it can point to connection and honest communication.",
+  "reversed": "It may suggest a mismatch between values and choices, avoiding a decision or a strain in a relationship.",
+  "source": "the-lovers-to-the-hermit-tarot-card-meanings"
+ },
+ {
+  "id": "the-chariot",
+  "name": "The Chariot",
+  "arcana": "major",
+  "inSpread": "Ask what you are steering and whether you have chosen the direction yourself.",
+  "number": 7,
+  "numeral": "VII",
+  "keywords": [
+   "drive",
+   "determination",
+   "direction",
+   "control"
+  ],
+  "upright": "A figure stands in a chariot drawn by two sphinxes, one light and one dark, which many readers take to represent opposing forces being held together by will. The card is about moving forward with focus and bringing competing pulls into one direction.",
+  "reversed": "It can suggest losing direction, forcing things, or being pulled in two ways at once.",
+  "source": "the-lovers-to-the-hermit-tarot-card-meanings"
+ },
+ {
+  "id": "strength",
+  "name": "Strength",
+  "arcana": "major",
+  "inSpread": "In an advice position, it can invite you to try softness before force.",
+  "number": 8,
+  "numeral": "VIII",
+  "keywords": [
+   "courage",
+   "patience",
+   "compassion",
+   "inner strength"
+  ],
+  "upright": "The image shows a woman calmly holding the mouth of a lion. The strength on display is gentle, not forceful. The card often points to meeting a strong feeling or difficult situation with patience and care rather than pushing against it.",
+  "reversed": "It may suggest self-doubt, running low on energy or struggling to stay composed.",
+  "source": "the-lovers-to-the-hermit-tarot-card-meanings"
+ },
+ {
+  "id": "the-hermit",
+  "name": "The Hermit",
+  "arcana": "major",
+  "inSpread": "Ask whether you need quiet to think, or whether you have been alone with the question too long.",
+  "number": 9,
+  "numeral": "IX",
+  "keywords": [
+   "solitude",
+   "reflection",
+   "guidance",
+   "inner search"
+  ],
+  "upright": "A robed figure stands on a height, holding a lantern and staff. It suggests stepping back to look inward, and it can also stand for a mentor or someone who has walked the road already. Solitude here is chosen and purposeful.",
+  "reversed": "It may point to isolation, withdrawing too far or avoiding reflection.",
+  "source": "the-lovers-to-the-hermit-tarot-card-meanings"
+ },
+ {
+  "id": "the-wheel-of-fortune",
+  "name": "The Wheel of Fortune",
+  "arcana": "major",
+  "number": 10,
+  "numeral": "X",
+  "keywords": [
+   "cycles",
+   "change",
+   "turning points",
+   "chance"
+  ],
+  "upright": "The RWS card shows a large wheel in the sky, with a sphinx on top and four winged figures in the corners. Upright, it points to the way circumstances rise and fall, and invites you to ask which parts of a situation you can influence and which you can only meet with flexibility.",
+  "reversed": "Resisting a change, feeling stuck in a repeating pattern, or a sense of things going against you. It can ask whether a habit is keeping a loop going.",
+  "source": "the-wheel-of-fortune-to-temperance-tarot-card-meanings"
+ },
+ {
+  "id": "justice",
+  "name": "Justice",
+  "arcana": "major",
+  "number": 11,
+  "numeral": "XI",
+  "keywords": [
+   "fairness",
+   "truth",
+   "cause and effect",
+   "accountability"
+  ],
+  "upright": "A seated figure holds scales in one hand and a raised sword in the other. It often prompts questions about honesty, weighing evidence, and taking responsibility for your choices. In a spread, it can ask what a fair outcome would look like for everyone involved, including you. Some decks number Justice VIII and Strength XI. The RWS deck uses Strength VIII and Justice XI, which is the order used here.",
+  "reversed": "Unfairness, dishonesty, avoiding responsibility, or a one-sided view of events.",
+  "source": "the-wheel-of-fortune-to-temperance-tarot-card-meanings"
+ },
+ {
+  "id": "the-hanged-man",
+  "name": "The Hanged Man",
+  "arcana": "major",
+  "number": 12,
+  "numeral": "XII",
+  "keywords": [
+   "pause",
+   "surrender",
+   "new perspective",
+   "letting go of control"
+  ],
+  "upright": "A figure hangs upside down from a wooden frame by one foot, calm, with a glow around the head. This card is less about punishment than about stepping back so you can see differently. It can suggest that waiting or looking from another angle is more useful than pushing on.",
+  "reversed": "Stalling, needless sacrifice, or resisting a pause that would help. It can ask whether you are waiting out of wisdom or out of fear.",
+  "source": "the-wheel-of-fortune-to-temperance-tarot-card-meanings"
+ },
+ {
+  "id": "death",
+  "name": "Death",
+  "arcana": "major",
+  "number": 13,
+  "numeral": "XIII",
+  "keywords": [
+   "endings",
+   "transformation",
+   "transition",
+   "clearing space"
+  ],
+  "upright": "A skeleton in armour rides a white horse. In tarot, Death is almost never about literal death. It speaks of something finishing so that something else can begin: a role, a habit, a chapter. It can be a hard card to sit with, and it can also be a relief.",
+  "reversed": "Holding on to what has run its course, fear of change, or a slow transition that is not yet complete.",
+  "source": "the-wheel-of-fortune-to-temperance-tarot-card-meanings"
+ },
+ {
+  "id": "temperance",
+  "name": "Temperance",
+  "arcana": "major",
+  "number": 14,
+  "numeral": "XIV",
+  "keywords": [
+   "balance",
+   "moderation",
+   "patience",
+   "blending"
+  ],
+  "upright": "An angel pours liquid between two cups, with one foot on land and one in water. It suggests finding a measured middle way, mixing different needs or ideas, and letting things develop at their own pace. It often follows Death in the sequence, a gentle recovery after an ending.",
+  "reversed": "Imbalance, excess, impatience, or pulling in two directions at once.",
+  "source": "the-wheel-of-fortune-to-temperance-tarot-card-meanings"
+ },
+ {
+  "id": "the-devil",
+  "name": "The Devil",
+  "arcana": "major",
+  "number": 15,
+  "numeral": "XV",
+  "keywords": [
+   "attachment",
+   "constraint",
+   "temptation",
+   "the shadow side"
+  ],
+  "upright": "Two small figures are chained loosely to a horned figure on a pedestal. The Devil is not about evil. It is about the ties we feel we cannot break: habits, dependencies, fears, or beliefs that limit us. Look closely at the chains in the RWS image and you will see they hang loose, which many readers take as a hint that these constraints can be loosened.",
+  "reversed": "Breaking free, recognising a pattern, or reclaiming choice. It can also suggest the process is not finished.",
+  "source": "the-devil-to-the-moon-tarot-card-meanings"
+ },
+ {
+  "id": "the-tower",
+  "name": "The Tower",
+  "arcana": "major",
+  "number": 16,
+  "numeral": "XVI",
+  "keywords": [
+   "upheaval",
+   "sudden change",
+   "revelation",
+   "structures giving way"
+  ],
+  "upright": "Lightning strikes a tall tower, and figures fall from it. The card suggests that something built on a weak foundation may come down, often bringing a clearer view. It is rarely comfortable, though it can also mark a release. Thinking of it as a prompt about what is no longer holding up is more useful than treating it as an omen.",
+  "reversed": "Avoiding or delaying a necessary change, the aftermath of upheaval, or a smaller shake-up than expected.",
+  "source": "the-devil-to-the-moon-tarot-card-meanings"
+ },
+ {
+  "id": "the-star",
+  "name": "The Star",
+  "arcana": "major",
+  "number": 17,
+  "numeral": "XVII",
+  "keywords": [
+   "hope",
+   "renewal",
+   "calm",
+   "openness"
+  ],
+  "upright": "A figure kneels at a pool, pouring water onto the land and into the pool, under a large star surrounded by smaller ones. After the Tower, the Star is a quiet exhale. It asks what gives you a sense of purpose, and what small acts of care might help you restore your energy.",
+  "reversed": "Discouragement, doubt, or feeling disconnected from what inspires you.",
+  "source": "the-devil-to-the-moon-tarot-card-meanings"
+ },
+ {
+  "id": "the-moon",
+  "name": "The Moon",
+  "arcana": "major",
+  "number": 18,
+  "numeral": "XVIII",
+  "keywords": [
+   "intuition",
+   "illusion",
+   "uncertainty",
+   "the unconscious"
+  ],
+  "upright": "A moon shines over a path between two towers, with a dog, a wolf and a crayfish near a pool. Things are not fully visible here, and the card cautions against taking half-seen shapes for fact. It can prompt you to ask what you are assuming, what is a fear rather than a fact, and what your instincts are telling you.",
+  "reversed": "Confusion beginning to clear, a fear loosening, or a tendency to avoid facing what is unclear.",
+  "source": "the-devil-to-the-moon-tarot-card-meanings"
+ },
+ {
+  "id": "the-sun",
+  "name": "The Sun",
+  "arcana": "major",
+  "number": 19,
+  "numeral": "XIX",
+  "keywords": [
+   "joy",
+   "vitality",
+   "clarity",
+   "optimism"
+  ],
+  "upright": "A child rides a white horse beneath a bright sun, with sunflowers behind a wall. The Sun is one of the most straightforward cards in the deck. It points to warmth, openness and things being seen plainly. In a spread, it can ask what is going well, or where you might allow yourself to feel pleased.",
+  "reversed": "A dimmed mood, temporary clouds, or optimism that has not been tested. It can also suggest being too hard on yourself when things are mostly fine.",
+  "source": "the-sun-to-the-world-tarot-card-meanings"
+ },
+ {
+  "id": "judgement",
+  "name": "Judgement",
+  "arcana": "major",
+  "number": 20,
+  "numeral": "XX",
+  "keywords": [
+   "reflection",
+   "reckoning",
+   "calling",
+   "forgiveness",
+   "renewal"
+  ],
+  "upright": "An angel sounds a trumpet while figures rise from their coffins with arms open. The name can sound harsh, but the card is mostly about taking an honest look at your path and responding to an inner call. It often arrives when someone is reassessing, forgiving themselves or another person, or ready to make a fresh start.",
+  "reversed": "Self-doubt, harsh self-criticism, or avoiding a decision you already sense. It can ask what you are not letting yourself hear.",
+  "source": "the-sun-to-the-world-tarot-card-meanings"
+ },
+ {
+  "id": "the-world",
+  "name": "The World",
+  "arcana": "major",
+  "number": 21,
+  "numeral": "XXI",
+  "keywords": [
+   "completion",
+   "integration",
+   "wholeness",
+   "accomplishment"
+  ],
+  "upright": "A figure dances inside a large wreath, with four creatures in the corners. The World marks the end of a cycle and the sense of arriving. Because the end of one cycle leads to the next, many readers also see it as a point of looking back before beginning again. It can prompt you to acknowledge what you have achieved.",
+  "reversed": "Loose ends, a nearly finished project, or reluctance to close a chapter. It can ask what is still needed to feel complete.",
+  "source": "the-sun-to-the-world-tarot-card-meanings"
+ },
+ {
+  "id": "ace-of-wands",
+  "name": "Ace of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 1,
+  "rank": "ace",
+  "keywords": [
+   "beginnings",
+   "inspiration",
+   "a spark"
+  ],
+  "upright": "In the RWS image a hand emerges from a cloud holding a sprouting wand. It is a card of raw potential: an idea, a burst of motivation or an invitation to begin.",
+  "reversed": "It can suggest a delayed start, a false start, or energy that has not found a direction yet.",
+  "source": "wands-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "two-of-wands",
+  "name": "Two of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 2,
+  "rank": "two",
+  "keywords": [
+   "planning",
+   "choice",
+   "looking ahead"
+  ],
+  "upright": "A figure stands on a battlement holding a small globe, with a wand at either side. Many readers see someone weighing what comes next from a position of relative comfort. It can ask whether you are ready to leave a familiar place.",
+  "reversed": "It may point to hesitation, fear of the unknown or plans that stay on paper.",
+  "source": "wands-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "three-of-wands",
+  "name": "Three of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 3,
+  "rank": "three",
+  "keywords": [
+   "expansion",
+   "foresight",
+   "waiting for progress"
+  ],
+  "upright": "A figure stands on a cliff edge, back turned, watching ships on the sea. The first effort has been sent out and now there is a view of what could come back.",
+  "reversed": "It can suggest delays, frustrated plans, or a narrower outlook than the situation needs.",
+  "source": "wands-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "four-of-wands",
+  "name": "Four of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 4,
+  "rank": "four",
+  "keywords": [
+   "celebration",
+   "stability",
+   "belonging"
+  ],
+  "upright": "A garland hangs between four wands, with people gathering in the background. It is traditionally a card of milestones, homecomings and shared pleasure. In a spread it can prompt you to notice what is already going well.",
+  "reversed": "It may suggest an unsettled home life, a celebration that feels flat, or a lack of support.",
+  "source": "wands-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "five-of-wands",
+  "name": "Five of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 5,
+  "rank": "five",
+  "keywords": [
+   "competition",
+   "friction",
+   "many voices"
+  ],
+  "upright": "Five figures wave staves at one another in what looks like a scuffle, though many readers see it as a jostle rather than a real fight. It often points to disagreement, crowded priorities or healthy competition.",
+  "reversed": "It can mean conflict easing, avoiding a necessary argument, or tension kept under the surface.",
+  "source": "wands-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "six-of-wands",
+  "name": "Six of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 6,
+  "rank": "six",
+  "keywords": [
+   "recognition",
+   "victory",
+   "confidence"
+  ],
+  "upright": "A rider wearing a laurel wreath moves through a crowd, with a wand crowned by another wreath. It is traditionally a card of public success or being acknowledged.",
+  "reversed": "It can point to wavering confidence, a win that feels hollow, or a need for approval that outweighs the achievement.",
+  "source": "wands-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "seven-of-wands",
+  "name": "Seven of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 7,
+  "rank": "seven",
+  "keywords": [
+   "defending your position",
+   "perseverance",
+   "standing firm"
+  ],
+  "upright": "A figure on higher ground holds a wand against six others rising from below. The card often asks what you are protecting and whether it is worth the effort.",
+  "reversed": "It can suggest feeling overwhelmed, giving ground too easily, or a defensiveness that has outlasted the threat.",
+  "source": "wands-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "eight-of-wands",
+  "name": "Eight of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 8,
+  "rank": "eight",
+  "keywords": [
+   "speed",
+   "movement",
+   "news arriving"
+  ],
+  "upright": "Eight wands fly diagonally through open sky with no figure in sight. It is a card of things falling into motion quickly, and many readers connect it with messages, travel or fast progress.",
+  "reversed": "It often means delays, scattered effort or momentum that has stalled.",
+  "source": "wands-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "nine-of-wands",
+  "name": "Nine of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 9,
+  "rank": "nine",
+  "keywords": [
+   "resilience",
+   "caution",
+   "one more push"
+  ],
+  "upright": "A bandaged figure leans on a wand, with eight more standing behind. Weariness and watchfulness sit together here. It can prompt you to ask how much you have already come through and what you still need to guard.",
+  "reversed": "It may suggest exhaustion, stubbornness or an unwillingness to accept help.",
+  "source": "wands-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "ten-of-wands",
+  "name": "Ten of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 10,
+  "rank": "ten",
+  "keywords": [
+   "burden",
+   "responsibility",
+   "overload"
+  ],
+  "upright": "A figure bent forward carries a bundle of ten wands towards a distant village. The card is traditionally about taking on too much. It does not say the task is wrong, only that the load may be heavy.",
+  "reversed": "It can mean putting a burden down, delegating, or the opposite: struggling on when you could ask for help.",
+  "source": "wands-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "page-of-wands",
+  "name": "Page of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 11,
+  "rank": "page",
+  "keywords": [
+   "curiosity",
+   "enthusiasm",
+   "new ideas"
+  ],
+  "upright": "The Page stands in a desert landscape and looks closely at the wand held in one hand. It can describe a keen beginner, a message about a new project, or a part of you that wants to explore.",
+  "reversed": "It may point to scattered interests, impatience, or an idea that has not been tested.",
+  "source": "wands-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "knight-of-wands",
+  "name": "Knight of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 12,
+  "rank": "knight",
+  "keywords": [
+   "passion",
+   "speed",
+   "adventure"
+  ],
+  "upright": "The Knight rides a rearing horse, armour covered with a pattern, wand held high. This is the most energetic of the four, often read as someone acting boldly and quickly.",
+  "reversed": "It can suggest recklessness, burnout, or enthusiasm that starts more than it finishes.",
+  "source": "wands-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "queen-of-wands",
+  "name": "Queen of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 13,
+  "rank": "queen",
+  "keywords": [
+   "warmth",
+   "confidence",
+   "magnetism"
+  ],
+  "upright": "The Queen sits on her throne with a sunflower in one hand and a wand in the other, a black cat at her feet. She is traditionally read as a person at ease with who they are and generous with their energy.",
+  "reversed": "The card may suggest jealousy, insecurity, or a need for attention outweighing real connection.",
+  "source": "wands-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "king-of-wands",
+  "name": "King of Wands",
+  "arcana": "minor",
+  "suit": "wands",
+  "element": "fire",
+  "number": 14,
+  "rank": "king",
+  "keywords": [
+   "vision",
+   "leadership",
+   "decisiveness"
+  ],
+  "upright": "The King sits on a throne decorated with lions and salamanders, holding a flowering wand. He represents someone who turns inspiration into plans and takes responsibility for them.",
+  "reversed": "It can mean overbearing behaviour, impulsiveness, or a leader who has lost sight of the people involved.",
+  "source": "wands-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "ace-of-cups",
+  "name": "Ace of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 1,
+  "rank": "ace",
+  "keywords": [
+   "new feeling",
+   "openness",
+   "emotional beginnings"
+  ],
+  "upright": "A hand reaches from a cloud holding a cup that overflows with water, with a dove above it. It often speaks of love, compassion or a creative wellspring starting to flow.",
+  "reversed": "It can suggest feelings held back, emotional exhaustion, or an offer you are not ready to accept.",
+  "source": "cups-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "two-of-cups",
+  "name": "Two of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 2,
+  "rank": "two",
+  "keywords": [
+   "partnership",
+   "mutual respect",
+   "connection"
+  ],
+  "upright": "Two figures exchange cups, and above them hovers a winged lion's head over a staff. It is traditionally read as a meeting of equals, whether romantic, friendly or professional.",
+  "reversed": "It may point to imbalance, miscommunication or a bond that feels one-sided.",
+  "source": "cups-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "three-of-cups",
+  "name": "Three of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 3,
+  "rank": "three",
+  "keywords": [
+   "friendship",
+   "celebration",
+   "community"
+  ],
+  "upright": "Three figures raise their cups together amid harvest fruit. The card is about shared joy and support.",
+  "reversed": "It can suggest gossip, overindulgence, or feeling left out of a group.",
+  "source": "cups-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "four-of-cups",
+  "name": "Four of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 4,
+  "rank": "four",
+  "keywords": [
+   "apathy",
+   "contemplation",
+   "reappraisal"
+  ],
+  "upright": "A figure sits under a tree with arms crossed, three cups in front of them while a hand from a cloud offers a fourth. Many readers see it as a pause: boredom, or a withdrawal from what is on offer. It can ask what you are overlooking.",
+  "reversed": "It may suggest re-engaging, noticing an opportunity, or coming out of a low period.",
+  "source": "cups-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "five-of-cups",
+  "name": "Five of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 5,
+  "rank": "five",
+  "keywords": [
+   "grief",
+   "regret",
+   "focusing on loss"
+  ],
+  "upright": "A cloaked figure looks down at three spilled cups, while two stand upright behind them. A river and a bridge lie in the distance. The card is about attention: what has been lost is vivid, while what remains is easy to miss.",
+  "reversed": "It can point to acceptance, forgiveness, or slowly turning around to look at what is left.",
+  "source": "cups-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "six-of-cups",
+  "name": "Six of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 6,
+  "rank": "six",
+  "keywords": [
+   "nostalgia",
+   "innocence",
+   "kindness"
+  ],
+  "upright": "Two children in a courtyard share cups filled with flowers. It is traditionally a card of memory, childhood and simple generosity, and it can prompt you to ask what the past is offering you now.",
+  "reversed": "It may suggest being stuck in the past, idealising how things were, or needing to grow beyond old patterns.",
+  "source": "cups-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "seven-of-cups",
+  "name": "Seven of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 7,
+  "rank": "seven",
+  "keywords": [
+   "options",
+   "imagination",
+   "daydreams"
+  ],
+  "upright": "A silhouetted figure faces a cloud holding seven cups, each containing something different, such as a castle, jewels or a dragon. Many readers see a spread of possibilities that cannot all be real. It can ask which choices are worth pursuing.",
+  "reversed": "It can suggest clarity arriving, a decision made, or the opposite: being swamped by choice.",
+  "source": "cups-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "eight-of-cups",
+  "name": "Eight of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 8,
+  "rank": "eight",
+  "keywords": [
+   "walking away",
+   "seeking more",
+   "letting go"
+  ],
+  "upright": "A figure with a staff leaves eight stacked cups behind, heading into hills under a moon. The cups are neatly arranged but one gap shows something is missing. It is often about leaving something that no longer fulfils you.",
+  "reversed": "It may point to staying out of fear, drifting, or returning to something unresolved.",
+  "source": "cups-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "nine-of-cups",
+  "name": "Nine of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 9,
+  "rank": "nine",
+  "keywords": [
+   "contentment",
+   "satisfaction",
+   "wishes"
+  ],
+  "upright": "A man sits with arms folded in front of a curved shelf holding nine cups. It is sometimes called the wish card, and it often speaks of comfort and enjoying what you have earned.",
+  "reversed": "It can suggest smugness, hollow pleasure, or a wish that looks different once it is granted.",
+  "source": "cups-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "ten-of-cups",
+  "name": "Ten of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 10,
+  "rank": "ten",
+  "keywords": [
+   "harmony",
+   "belonging",
+   "emotional fulfilment"
+  ],
+  "upright": "A couple with two children stand beneath a rainbow of ten cups, a home in the distance. It is traditionally the picture of a happy household, though many readers take it more broadly to mean feeling at home in your relationships and values.",
+  "reversed": "It may point to family tension, a gap between the ideal and the real, or a need to redefine what fulfilment means to you.",
+  "source": "cups-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "page-of-cups",
+  "name": "Page of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 11,
+  "rank": "page",
+  "keywords": [
+   "curiosity",
+   "tenderness",
+   "creative messages"
+  ],
+  "upright": "The Page stands by the sea holding a cup from which a small fish peeks out. It is a playful image, and many readers link it with a surprising idea, a gentle message or a part of you that is open and imaginative.",
+  "reversed": "It may suggest emotional immaturity, creative block, or oversensitivity.",
+  "source": "cups-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "knight-of-cups",
+  "name": "Knight of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 12,
+  "rank": "knight",
+  "keywords": [
+   "romance",
+   "invitation",
+   "following the heart"
+  ],
+  "upright": "The Knight rides a calm horse, holding out a cup. Unlike the Knight of Wands, this rider moves steadily rather than at speed. He is traditionally associated with offers, idealism and sincere feeling.",
+  "reversed": "It can suggest moodiness, unrealistic expectations, or charm that does not match action.",
+  "source": "cups-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "queen-of-cups",
+  "name": "Queen of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 13,
+  "rank": "queen",
+  "keywords": [
+   "compassion",
+   "intuition",
+   "emotional depth"
+  ],
+  "upright": "The Queen sits on a throne at the water's edge, holding an ornate, closed cup that she studies closely. She represents someone who listens, feels deeply and trusts intuition.",
+  "reversed": "The card may point to being overwhelmed by others' feelings, withdrawing, or losing boundaries.",
+  "source": "cups-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "king-of-cups",
+  "name": "King of Cups",
+  "arcana": "minor",
+  "suit": "cups",
+  "element": "water",
+  "number": 14,
+  "rank": "king",
+  "keywords": [
+   "emotional balance",
+   "diplomacy",
+   "care"
+  ],
+  "upright": "The King sits on a throne that appears to float on the sea, a fish leaping nearby and a ship in the distance. He is commonly read as someone who holds strong feelings steady and responds with calm.",
+  "reversed": "It can suggest suppressed emotion, manipulation, or composure used as a mask.",
+  "source": "cups-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "ace-of-swords",
+  "name": "Ace of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 1,
+  "rank": "ace",
+  "keywords": [
+   "clarity",
+   "truth",
+   "a breakthrough in thinking"
+  ],
+  "upright": "A hand from a cloud holds an upright sword topped with a crown and wreath. It is a card of insight and of cutting through confusion.",
+  "reversed": "It can suggest muddled thinking, harsh words, or a clear idea you have not yet acted on.",
+  "source": "swords-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "two-of-swords",
+  "name": "Two of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 2,
+  "rank": "two",
+  "keywords": [
+   "stalemate",
+   "difficult choice",
+   "avoidance"
+  ],
+  "upright": "A blindfolded figure sits with two swords crossed over the chest, in front of a calm sea. Many readers see someone holding the balance by refusing to look. It can ask what you might not want to see.",
+  "reversed": "It may point to indecision ending, information coming to light, or being overwhelmed by choice.",
+  "source": "swords-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "three-of-swords",
+  "name": "Three of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 3,
+  "rank": "three",
+  "keywords": [
+   "heartache",
+   "sorrow",
+   "honest pain"
+  ],
+  "upright": "Three swords pierce a heart against a rainy sky. It is one of the most direct images in the deck and speaks to grief or hurt, often from words or separation. It is not a prediction of harm. It is a prompt to acknowledge a feeling.",
+  "reversed": "It can suggest healing, release, or pain being held in rather than faced.",
+  "source": "swords-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "four-of-swords",
+  "name": "Four of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 4,
+  "rank": "four",
+  "keywords": [
+   "rest",
+   "recovery",
+   "pause"
+  ],
+  "upright": "A figure lies as if on a tomb in a church, with three swords on the wall above and one beneath, and a stained-glass window nearby. Despite the sombre setting, the card is about rest and restoring your mind.",
+  "reversed": "It may mean restlessness, burnout, or returning to activity before you are ready.",
+  "source": "swords-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "five-of-swords",
+  "name": "Five of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 5,
+  "rank": "five",
+  "keywords": [
+   "conflict",
+   "hollow victory",
+   "defeat"
+  ],
+  "upright": "A figure collects swords while two others walk away, shoulders low. It poses the question of what a win costs. In a spread it can prompt you to consider whether an argument is worth having.",
+  "reversed": "It may point to reconciliation, regret over how a disagreement went, or conflict that lingers.",
+  "source": "swords-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "six-of-swords",
+  "name": "Six of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 6,
+  "rank": "six",
+  "keywords": [
+   "transition",
+   "moving on",
+   "leaving rough waters"
+  ],
+  "upright": "In RWS, a ferryman poles a boat carrying a covered figure and a child across water, with six swords standing upright in the boat. It suggests a passage from a troubled place to a calmer one, taken steadily rather than quickly.",
+  "reversed": "It can point to being stuck, resisting a change, or carrying old worries into the new place.",
+  "source": "swords-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "seven-of-swords",
+  "name": "Seven of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 7,
+  "rank": "seven",
+  "keywords": [
+   "strategy",
+   "stealth",
+   "acting alone"
+  ],
+  "upright": "A figure tiptoes away from a camp carrying five swords and leaving two behind. Many readers see cunning or evasion, while others see a careful, independent plan. Ask whether something is being avoided, left unsaid, or handled without telling others.",
+  "reversed": "It often suggests coming clean, a guilty conscience or a plan that is being rethought.",
+  "source": "swords-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "eight-of-swords",
+  "name": "Eight of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 8,
+  "rank": "eight",
+  "keywords": [
+   "feeling trapped",
+   "limiting beliefs",
+   "restriction"
+  ],
+  "upright": "A blindfolded, loosely bound figure stands among eight swords. Look closely and the bindings are loose and the way out is not blocked by the swords. The card is often read as a trap built from thinking, such as \"I can't\" or \"I have no choice\".",
+  "reversed": "It suggests loosening the binds, seeing options again or asking for help.",
+  "source": "swords-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "nine-of-swords",
+  "name": "Nine of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 9,
+  "rank": "nine",
+  "keywords": [
+   "anxiety",
+   "worry",
+   "sleepless thoughts"
+  ],
+  "upright": "A person sits up in bed with their face in their hands, nine swords on the wall behind. It names the kind of worry that grows at night. The card does not say the fear is true. It points to how heavy the thinking has become.",
+  "reversed": "It can mean relief is coming, or that worry is being kept private and would ease if shared. If worry is overwhelming, speaking with a health professional or someone you trust is worth more than any card.",
+  "source": "swords-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "ten-of-swords",
+  "name": "Ten of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 10,
+  "rank": "ten",
+  "keywords": [
+   "painful ending",
+   "rock bottom",
+   "release"
+  ],
+  "upright": "A figure lies face down with ten swords in their back, while a calm dawn breaks on the horizon. It looks dramatic, but it does not mean literal harm. It is read as an ending that has fully played out, after which there is nowhere further to fall.",
+  "reversed": "It points to recovery, refusing to keep reliving the hurt, or an ending that drags on because it has not been accepted.",
+  "source": "swords-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "page-of-swords",
+  "name": "Page of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 11,
+  "rank": "page",
+  "keywords": [
+   "curiosity",
+   "new ideas",
+   "a keen eye"
+  ],
+  "upright": "The Page stands alert, sword raised, in a windy landscape. It is the student of the suit: asking questions, gathering information, eager to speak up.",
+  "reversed": "It can suggest gossip, careless words or ideas that are all talk and no follow-through.",
+  "source": "swords-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "knight-of-swords",
+  "name": "Knight of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 12,
+  "rank": "knight",
+  "keywords": [
+   "drive",
+   "speed",
+   "directness"
+  ],
+  "upright": "The Knight is usually shown charging forward with sword held high. He stands for acting on an idea at once, with determination and little pause. As an approach, it is bold and focused.",
+  "reversed": "It can mean rushing, bluntness that hurts, or scattered energy. It is worth asking whether a little patience would help.",
+  "source": "swords-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "queen-of-swords",
+  "name": "Queen of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 13,
+  "rank": "queen",
+  "keywords": [
+   "clarity",
+   "honesty",
+   "independence"
+  ],
+  "upright": "The Queen sits with her sword upright, looking steadily ahead. She is often read as someone who speaks plainly, sets clear boundaries and values truth over comfort.",
+  "reversed": "The same clarity can turn cold or critical, or can be held back out of guardedness.",
+  "source": "swords-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "king-of-swords",
+  "name": "King of Swords",
+  "arcana": "minor",
+  "suit": "swords",
+  "element": "air",
+  "number": 14,
+  "rank": "king",
+  "keywords": [
+   "authority",
+   "logic",
+   "fair judgement"
+  ],
+  "upright": "The King holds his sword upright from his throne. He represents reasoned decisions, expertise and communication that is both precise and fair.",
+  "reversed": "He can suggest rigidity, using knowledge to dominate, or a decision that ignores feeling altogether.",
+  "source": "swords-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "ace-of-pentacles",
+  "name": "Ace of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 1,
+  "rank": "ace",
+  "keywords": [
+   "opportunity",
+   "a fresh start",
+   "groundedness"
+  ],
+  "upright": "A hand emerges from a cloud offering a single pentacle above a garden. It is the seed of something practical: a project, a skill, a plan with real footing.",
+  "reversed": "It can suggest a missed chance, poor planning or an idea that has not yet been grounded.",
+  "source": "pentacles-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "two-of-pentacles",
+  "name": "Two of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 2,
+  "rank": "two",
+  "keywords": [
+   "balance",
+   "juggling",
+   "adaptability"
+  ],
+  "upright": "A figure juggles two pentacles linked by an infinity-shaped loop while ships ride waves behind. It speaks to keeping several things moving at once and staying flexible.",
+  "reversed": "It can mean being overstretched, dropping a ball or feeling that priorities have blurred.",
+  "source": "pentacles-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "three-of-pentacles",
+  "name": "Three of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 3,
+  "rank": "three",
+  "keywords": [
+   "teamwork",
+   "craft",
+   "building something together"
+  ],
+  "upright": "A craftsperson works in a church-like space while others look on with plans. It is often read as skill recognised and shared, with each person contributing to a whole.",
+  "reversed": "It can suggest poor collaboration, a lack of shared vision or work that is not up to standard.",
+  "source": "pentacles-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "four-of-pentacles",
+  "name": "Four of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 4,
+  "rank": "four",
+  "keywords": [
+   "security",
+   "holding on",
+   "control"
+  ],
+  "upright": "A seated figure clutches one pentacle, with another on the head and two beneath the feet. The card can mean wise saving and stability, or a tight grip driven by fear of loss.",
+  "reversed": "It may point to loosening that grip, or to the opposite problem of spending without thought.",
+  "source": "pentacles-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "five-of-pentacles",
+  "name": "Five of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 5,
+  "rank": "five",
+  "keywords": [
+   "hardship",
+   "isolation",
+   "feeling left out"
+  ],
+  "upright": "Two figures trudge through snow past a lit church window. The card is traditionally linked to scarcity and worry, but it also shows help close at hand if they would look up. It says nothing definite about anyone's finances.",
+  "reversed": "It can suggest recovery, accepting support or a hard patch easing.",
+  "source": "pentacles-in-tarot-ace-to-five-meanings"
+ },
+ {
+  "id": "six-of-pentacles",
+  "name": "Six of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 6,
+  "rank": "six",
+  "keywords": [
+   "generosity",
+   "giving and receiving",
+   "fairness"
+  ],
+  "upright": "A well-dressed figure holds scales and gives coins to two kneeling people. The card raises questions of who gives, who receives and whether the exchange is fair. It can be warm or it can carry strings.",
+  "reversed": "It may point to debts, uneven exchange or generosity with conditions attached.",
+  "source": "pentacles-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "seven-of-pentacles",
+  "name": "Seven of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 7,
+  "rank": "seven",
+  "keywords": [
+   "patience",
+   "assessment",
+   "long-term effort"
+  ],
+  "upright": "A gardener leans on a hoe and looks at a bush heavy with pentacles. It is a pause to check the work so far. Is it growing as hoped, and is it worth the effort?",
+  "reversed": "It can suggest impatience, frustration at slow progress or effort put into the wrong thing.",
+  "source": "pentacles-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "eight-of-pentacles",
+  "name": "Eight of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 8,
+  "rank": "eight",
+  "keywords": [
+   "diligence",
+   "craftsmanship",
+   "learning a skill"
+  ],
+  "upright": "A craftsperson sits at a bench, carving pentacles one by one, with finished ones on display. It is steady, focused practice.",
+  "reversed": "It may mean repetitive work with no meaning, perfectionism or cutting corners.",
+  "source": "pentacles-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "nine-of-pentacles",
+  "name": "Nine of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 9,
+  "rank": "nine",
+  "keywords": [
+   "self-sufficiency",
+   "comfort",
+   "enjoying what you have built"
+  ],
+  "upright": "A richly dressed figure stands in a vineyard, with a bird on one hand. It is often read as independence earned through effort, along with the pleasure of a calm and tended space.",
+  "reversed": "It can suggest over-reliance on appearances, feeling that comfort is out of reach or difficulty relaxing even when things are fine.",
+  "source": "pentacles-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "ten-of-pentacles",
+  "name": "Ten of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 10,
+  "rank": "ten",
+  "keywords": [
+   "legacy",
+   "belonging",
+   "long-term stability"
+  ],
+  "upright": "An older man sits beneath an archway with a family and dogs, a town behind them. It speaks of what is passed down and what lasts: family, tradition and foundations built over years.",
+  "reversed": "It can point to family tension, shaky foundations or the weight of inherited expectations.",
+  "source": "pentacles-in-tarot-six-to-ten-meanings"
+ },
+ {
+  "id": "page-of-pentacles",
+  "name": "Page of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 11,
+  "rank": "page",
+  "keywords": [
+   "study",
+   "curiosity about the practical",
+   "a first step"
+  ],
+  "upright": "The Page stands in a green field, gazing at a single pentacle held carefully. This is the beginner who wants to learn properly: a new skill, a new course, a plan to try.",
+  "reversed": "It can suggest daydreaming without action, lost focus or hesitation to start.",
+  "source": "pentacles-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "knight-of-pentacles",
+  "name": "Knight of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 12,
+  "rank": "knight",
+  "keywords": [
+   "reliability",
+   "patience",
+   "steady progress"
+  ],
+  "upright": "The Knight is usually shown on a still horse, holding a pentacle and looking at it closely. Of the four knights he is the slowest and most methodical.",
+  "reversed": "The strength can turn into stubbornness, boredom with routine or being stuck in a rut.",
+  "source": "pentacles-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "queen-of-pentacles",
+  "name": "Queen of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 13,
+  "rank": "queen",
+  "keywords": [
+   "care",
+   "resourcefulness",
+   "a welcoming home"
+  ],
+  "upright": "The Queen sits among flowers and greenery, cradling a pentacle in her lap. She is often read as the practical nurturer who makes a place feel comfortable and balances work with warmth.",
+  "reversed": "She can suggest over-giving, neglecting your own needs or being weighed down by practical worries.",
+  "source": "pentacles-in-tarot-court-card-meanings"
+ },
+ {
+  "id": "king-of-pentacles",
+  "name": "King of Pentacles",
+  "arcana": "minor",
+  "suit": "pentacles",
+  "element": "earth",
+  "number": 14,
+  "rank": "king",
+  "keywords": [
+   "stability",
+   "experience",
+   "generous leadership"
+  ],
+  "upright": "The King sits among vines and abundance, hand on a pentacle. He stands for mastery earned over time and for providing for others.",
+  "reversed": "He may point to rigidity, valuing status over people or being driven by a need for control.",
+  "source": "pentacles-in-tarot-court-card-meanings"
+ }
+]
