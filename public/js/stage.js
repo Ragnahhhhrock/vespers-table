@@ -2,6 +2,10 @@
 import * as T from 'three';
 
 export const TOP = 0.76;                 // table height
+// A phone held upright is the main layout; everything else is the wide one.
+const tallQuery = matchMedia('(max-aspect-ratio: 4/5)');
+export const tall = () => tallQuery.matches;
+export const onTurn = f => tallQuery.addEventListener('change', f);
 export const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 const INK = '#2A1420', OX = '#8E1B2F', DEEP = '#6d1122', BONE = '#F6ECDA', ROSE = '#D98C94', PLUM = '#5B3A5E', GILT = '#C4A265';
 
@@ -43,7 +47,7 @@ export async function makeStage(canvas) {
   S.background = new T.Color('#EADCC3');
   S.add(new T.HemisphereLight('#fff6e6', '#d8b8a0', 2.1));
   const sun = new T.DirectionalLight('#fff1d8', 2.3); sun.position.set(-1.2, 3, 3.4); sun.castShadow = true;
-  Object.assign(sun.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2 }); sun.shadow.mapSize.set(2048, 2048); sun.shadow.normalBias = 0.012; sun.shadow.bias = -0.0004;
+  Object.assign(sun.shadow.camera, { left: -2.6, right: 2.6, top: 2.6, bottom: -2 }); sun.shadow.mapSize.setScalar(tall() ? 1024 : 2048); sun.shadow.normalBias = 0.012; sun.shadow.bias = -0.0004;
   S.add(sun);
 
   const add = (parent, geo, material, x = 0, y = 0, z = 0) => { const m = new T.Mesh(geo, material); m.position.set(x, y, z); m.castShadow = m.receiveShadow = true; parent.add(m); return m; };
@@ -77,9 +81,10 @@ export async function makeStage(canvas) {
   sheet(pel, OX, 0, 1.98, -0.8); sheet(pel, BONE, 0, 1.93, -0.825);
 
   // table
-  const top = paint(1024, 724, (g, w, h) => { g.fillStyle = BONE; g.fillRect(0, 0, w, h); g.strokeStyle = OX; g.lineWidth = 14; g.strokeRect(34, 34, w - 68, h - 68); g.lineWidth = 4; g.strokeRect(58, 58, w - 116, h - 116);
+  const topFor = (w0, h0) => paint(w0, h0, (g, w, h) => { g.fillStyle = BONE; g.fillRect(0, 0, w, h); g.strokeStyle = OX; g.lineWidth = 14; g.strokeRect(34, 34, w - 68, h - 68); g.lineWidth = 4; g.strokeRect(58, 58, w - 116, h - 116);
     g.fillStyle = OX; for (const [x, y] of [[96, 96], [w - 96, 96], [96, h - 96], [w - 96, h - 96]]) { g.beginPath(); for (let i = 0; i < 16; i++) { const r = i % 2 ? 10 : 26, a = i * Math.PI / 8; g.lineTo(x + Math.cos(a) * r, y + Math.sin(a) * r); } g.fill(); } });
-  const b = paper(BONE); add(S, new T.BoxGeometry(1.7, 0.02, 1.2), [b, b, paper('#ffffff', { map: top }), b, b, b], 0, TOP - 0.01, -0.08);
+  const b = paper(BONE), board = (w, d, z, tex) => add(S, new T.BoxGeometry(w, 0.02, d), [b, b, paper('#ffffff', { map: tex }), b, b, b], 0, TOP - 0.01, z);
+  const wide = board(1.7, 1.2, -0.08, topFor(1024, 724)), narrow = board(1.06, 1.28, -0.02, topFor(848, 1024));
   add(S, new T.PlaneGeometry(8, 6), paper('#C99F86'), 0, 0, -1).rotation.x = -Math.PI / 2;
 
   // Vesper and Omen
@@ -92,8 +97,16 @@ export async function makeStage(canvas) {
   const curtain = [-1, 1].map(d => { const m = new T.Mesh(new T.PlaneGeometry(1.5, 1.6), new T.MeshBasicMaterial({ map: folds })); m.position.set(d * 0.75, 1.3, 0.56); m.rotation.x = -0.3; S.add(m); return m; });
 
   let openTo = 0, open = 0, talkUntil = 0, yaw = 0, pitch = 0, close = 0, closeTo = 0, above = 0, aboveTo = 0;
-  const at = new T.Vector3(), down = new T.Vector3(0, TOP, -0.05);
-  const size = () => { const { clientWidth: w, clientHeight: h } = canvas.parentElement; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 0.85 ? 70 : w / h < 1.2 ? 62 : 56; cam.updateProjectionMatrix(); };
+  // camera poses: height, distance back, tilt down in radians
+  const POSES = { tall: { base: [1.62, 1.12, 0.42], lean: [1.7, 0.95, 0.54] }, wide: { base: [1.55, 1, 0.33], lean: [1.65, 0.8, 0.6], over: [1.97, 0.6, 1.075] } };
+  const pose = { base: null, lean: null, over: null };
+  // back away just far enough that a whole upright table fits across the screen
+  function pickPoses() {
+    const p = tall() ? POSES.tall : POSES.wide; Object.assign(pose, p);
+    if (tall()) { const v = 2 * Math.tan(T.MathUtils.degToRad(cam.fov / 2)), d = Math.max(1.13 / (v * cam.aspect), 1.44 / v) * 1.03, tilt = 1.25; pose.over = [TOP + Math.sin(tilt) * d, Math.cos(tilt) * d - 0.09, tilt]; }
+    wide.visible = !tall(); narrow.visible = tall();
+  }
+  const size = () => { const { clientWidth: w, clientHeight: h } = canvas.parentElement; if (!w || !h) return; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = tall() ? 70 : w / h < 1.2 ? 62 : 56; cam.updateProjectionMatrix(); pickPoses(); };
   const watchSize = new ResizeObserver(size); watchSize.observe(canvas.parentElement); size();
 
   return {
@@ -101,20 +114,22 @@ export async function makeStage(canvas) {
     curtain(o) { openTo = o ? 1 : 0; if (still) open = openTo; },
     talk(ms) { talkUntil = performance.now() + ms; },
     lean(v) { closeTo = v; },
+    // where a card held up to the player goes, filling about two thirds of the view
+    holdPose() { const [y, z, tilt] = pose.lean, d = 0.27 / (2 * Math.tan(T.MathUtils.degToRad(cam.fov / 2)) * (tall() ? 0.74 : 0.6)); return { x: 0, y: y - Math.sin(tilt) * d, z: z - Math.cos(tilt) * d, rot: [Math.PI / 2 - tilt, 0, 0], size: 1 }; },
     // look down on the whole table, for large spreads
     over(v) { aboveTo = v; },
     look(dx, dy) { yaw = T.MathUtils.clamp(yaw + dx, -0.6, 0.6); pitch = T.MathUtils.clamp(pitch + dy, -0.4, 0.3); },
     settle() { yaw = pitch = 0; },
     frame(t, dt) {
       open = T.MathUtils.damp(open, openTo, 2.6, dt); close = still ? closeTo : T.MathUtils.damp(close, closeTo, 5, dt); above = still ? aboveTo : T.MathUtils.damp(above, aboveTo, 4, dt);
-      omen.position.x = 0.52 + above * 0.27;
+      omen.position.x = tall() ? 0.37 + above * 0.4 : 0.52 + above * 0.27;
       curtain.forEach((m, i) => { m.position.x = (i ? 1 : -1) * (0.75 + open * 1.6); m.visible = open < 0.985; });
       const speaking = performance.now() < talkUntil && !still && Math.floor(t * 8) % 2 === 0;
       const map = speaking ? talk : !still && t % 4.7 < 0.14 ? blink : idle;
       if (vesper.material.map !== map) vesper.material.map = map;
       if (!still) { hung.forEach((g, i) => { g.rotation.z = Math.sin(t * 0.7 + i * 1.7) * 0.02; }); vesper.rotation.z = Math.sin(t * 0.8) * 0.008; }
-      cam.position.set(0, 1.55 + close * 0.1 + above * 0.42, 1 - close * 0.2 - above * 0.4);
-      at.set(Math.sin(yaw) * -1.6, 1 - close * 0.3 + pitch * 1.4, 1 - Math.cos(yaw) * 1.6); if (above > 0.001) at.lerp(down, above); cam.lookAt(at); cam.updateMatrixWorld();
+      const mixed = i => T.MathUtils.lerp(T.MathUtils.lerp(pose.base[i], pose.lean[i], close), pose.over[i], above), free = 1 - above;
+      cam.position.set(0, mixed(0), mixed(1)); cam.rotation.set(-mixed(2) + pitch * free, yaw * free, 0, 'YXZ'); cam.updateMatrixWorld();
       R.render(S, cam);
     },
   };

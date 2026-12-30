@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 512 512"><rect width="512" height="512" fill="#8E1B2F"/><circle cx="256" cy="236" r="170" fill="#F6ECDA"/><svg x="62" y="78" width="434" height="434" viewBox="252 344 160 160">    <!-- cat -->
+    <g id="omen">
+      <path d="M392 500C392 446 360 418 330 418C300 418 270 446 270 500Z" fill="#150d1a"/>
+      <path d="M270 500C270 446 300 418 330 418C360 418 392 446 392 500" fill="none" stroke="#5a4766" stroke-width="2"/>
+      <path d="M392 478C412 462 414 430 396 414" fill="none" stroke="#150d1a" stroke-width="14" stroke-linecap="round"/>
+      <path d="M296 392L300 352L324 376Z" fill="#150d1a" stroke="#5a4766" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M364 392L360 352L336 376Z" fill="#150d1a" stroke="#5a4766" stroke-width="2" stroke-linejoin="round"/>
+      <path d="M303 380L305 362L317 374Z" fill="#8E1B2F" opacity="0.7"/>
+      <path d="M357 380L355 362L343 374Z" fill="#8E1B2F" opacity="0.7"/>
+      <ellipse cx="330" cy="398" rx="38" ry="32" fill="#150d1a" stroke="#5a4766" stroke-width="2"/>
+      <ellipse cx="316" cy="394" rx="8" ry="6.4" fill="#C4A265"/>
+      <ellipse cx="344" cy="394" rx="8" ry="6.4" fill="#C4A265"/>
+      <ellipse cx="316" cy="394" rx="1.8" ry="6" fill="#07040a"/>
+      <ellipse cx="344" cy="394" rx="1.8" ry="6" fill="#07040a"/>
+      <path d="M327 407L333 407L330 411Z" fill="#8E1B2F"/>
+      <path d="M330 411Q326 416 321 414M330 411Q334 416 339 414" fill="none" stroke="#5a4766" stroke-width="1.6" stroke-linecap="round"/>
+      <path d="M296 404L276 400M296 410L276 412M364 404L384 400M364 410L384 412" stroke="#8a7596" stroke-width="1.2" stroke-linecap="round"/>
+    </g>
+</svg></svg>

@@ -2,7 +2,7 @@
 // Set CHROME to the browser path if it is not /usr/bin/google-chrome.
 import puppeteer from 'puppeteer-core';
 import http from 'http'; import fs from 'fs';
-const [,,mode,W,H,port]=process.argv; const mime={html:'text/html',js:'text/javascript',svg:'image/svg+xml',jpg:'image/jpeg',css:'text/css',json:'application/json',woff2:'font/woff2'};
+const [,,mode,W,H,port]=process.argv; const mime={html:'text/html',js:'text/javascript',svg:'image/svg+xml',jpg:'image/jpeg',png:'image/png',webmanifest:'application/manifest+json',css:'text/css',json:'application/json',woff2:'font/woff2'};
 const s=http.createServer((q,r)=>{const f='./public'+(q.url.split(/[?#]/)[0].replace(/\/$/,'/index.html'));if(!fs.existsSync(f)){r.writeHead(404).end();return}r.writeHead(200,{'content-type':mime[f.split('.').pop()]});r.end(fs.readFileSync(f))}).listen(+port);
 const b=await puppeteer.launch({executablePath:process.env.CHROME??'/usr/bin/google-chrome',args:['--no-sandbox','--use-gl=angle','--use-angle=swiftshader','--enable-unsafe-swiftshader']});
 const g=await b.newPage(); await g.setViewport({width:+W,height:+H,deviceScaleFactor:mode=='shots'?1:0.5});

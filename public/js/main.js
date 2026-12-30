@@ -1,4 +1,4 @@
-import { makeStage } from './stage.js';
+import { makeStage, onTurn } from './stage.js';
 import { makeTable } from './table.js';
 import { LESSONS, practice } from './lessons.js';
 import { memoryMenu, raceMenu } from './games.js';
@@ -13,7 +13,7 @@ sound.set(store.read().sound !== false);
 function panel({ head, keys, line, acts, quiet }) {
   $('head').hidden = !head; $('head').textContent = head ?? ''; $('keys').hidden = !keys; $('keys').textContent = keys ?? '';
   $('line').textContent = line; if (!quiet) stage.talk(Math.min(3200, 500 + line.length * 28));
-  $('acts').className = acts.length > 1 ? 'many' : '';
+  $('acts').className = acts.length > 4 ? 'many' : acts.length > 1 ? 'few' : ''; $('panel').classList.toggle('slim', !!quiet);
   $('acts').replaceChildren(...acts.map(a => { const b = document.createElement('button'); b.textContent = a.text; b.onclick = a.go; if (a.main ?? acts.length === 1) b.className = 'main'; return b; }));
   $('panel').scrollTop = 0;
   if (!quiet && (!document.activeElement || document.activeElement === document.body)) $('acts').firstChild?.focus({ preventScroll: true });
@@ -99,6 +99,7 @@ async function boot() {
   let last = 0, look = null;
   const loop = ms => { const t = ms / 1000, dt = Math.min(0.05, t - last); last = t; table.frame(t); stage.frame(t, dt); requestAnimationFrame(loop); };
   requestAnimationFrame(loop);
+  onTurn(() => requestAnimationFrame(() => table.relayout()));
 
   const cv = $('c');
   cv.onpointerdown = e => { if (!e.isPrimary) return; if (table.down(e)) { if (table.dragging()) cv.setPointerCapture(e.pointerId); return; } look = [e.clientX, e.clientY]; cv.setPointerCapture(e.pointerId); };
@@ -113,7 +114,7 @@ async function boot() {
   const b = $('b-start'); b.disabled = false; b.textContent = done.size ? 'Return to the table' : 'Take a seat';
   b.onclick = () => { document.body.classList.remove('closed'); $('bar').hidden = false; $('panel').hidden = false; stage.curtain(true); sound.riffle(); menu(); };
   $('b-leave').onclick = () => menu('Leaving mid-reading. Bold. Pick something.');
-  const label = () => { $('b-sound').textContent = sound.on() ? 'Sound on' : 'Sound off'; $('b-sound').setAttribute('aria-pressed', sound.on()); };
+  const label = () => { $('b-sound').classList.toggle('off', !sound.on()); $('b-sound').setAttribute('aria-pressed', sound.on()); };
   $('b-sound').onclick = () => { sound.set(!sound.on()); store.write({ sound: sound.on() }); label(); }; label();
   window.tarot = { table, spreads, done: () => [...done] };
 }

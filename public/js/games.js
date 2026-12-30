@@ -52,7 +52,7 @@ const raceable = g => g.spreads.filter(s => s.positions.length > 1);
 export function openLevel(spreads, race) { let l = 1; while (l < 5 && spreads.some(s => s.level === l && race[s.id])) l++; return l; }
 
 export function raceMenu(g, line) {
-  const race = g.store.read().race ?? {}, open = openLevel(raceable(g), race), list = raceable(g).filter(s => s.level <= open);
+  const race = g.store.read().race ?? {}, open = openLevel(raceable(g), race), list = raceable(g).filter(s => s.level <= open).sort((a, b) => b.level - a.level);   // newest first, so they are in reach on a phone
   g.panel({ line: line ?? (open < 5 ? 'I show you a layout and its order. Then you lay it, against the clock. Finish one of the hardest here to open bigger ones.' : 'Every layout is open. Show off.'), acts: [
     ...list.map(s => ({ text: `${s.name}${race[s.id] ? `: ${secs(Math.min(...Object.values(race[s.id])))}` : ''}`, main: s.level === open && !race[s.id], go: () => study(g, s) })), { text: 'Back', go: () => g.menu() }] });
 }
