@@ -11,7 +11,9 @@ function rustle(when, len, freq, vol) {
   s.connect(f).connect(g).connect(a.destination); s.start(a.currentTime + when);
 }
 function note(freq, when, len) { const a = audio(); if (!a) return; const o = a.createOscillator(), g = a.createGain(), t = a.currentTime + when; o.type = 'triangle'; o.frequency.value = freq; g.gain.setValueAtTime(0.09, t); g.gain.exponentialRampToValueAtTime(0.0001, t + len); o.connect(g).connect(a.destination); o.start(t); o.stop(t + len); }
-export const flick = () => rustle(0, 0.09, 2600, 0.35);
+// a small tap you can feel, on phones that support it
+const buzz = p => { try { navigator.vibrate?.(p); } catch { /* not allowed here */ } };
+export const flick = () => { buzz(8); rustle(0, 0.09, 2600, 0.35); };
 export const riffle = () => { for (let i = 0; i < 9; i++) rustle(i * 0.045, 0.05, 2000 + i * 120, 0.22); };
 export const good = () => { note(523, 0, 0.5); note(784, 0.09, 0.6); };
-export const no = () => note(185, 0, 0.3);
+export const no = () => { buzz([25, 40, 25]); note(185, 0, 0.3); };

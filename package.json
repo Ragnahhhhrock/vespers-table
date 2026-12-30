@@ -3,10 +3,13 @@
   "version": "0.1.0",
   "private": true,
   "type": "module",
-  "description": "A 3D game that teaches tarot reading on a paper toy theatre stage.",
+  "description": "A 3D tarot table: lay a spread by hand and have it read, or learn to read one.",
   "scripts": {
     "start": "python3 -m http.server 8000 --directory public",
-    "test": "node tests/play.mjs lessons 1000 680 8141 && node tests/play.mjs practice 390 760 8142"
+    "test": "node tests/play.mjs written 390 844 8141 && node tests/play.mjs read 390 844 8142 && node tests/play.mjs lessons 390 844 8143 && node tests/play.mjs memory 390 844 8144 && node tests/play.mjs race 390 844 8145",
+    "test:vesper": "PAGE=vesper.html node tests/play.mjs lessons 390 844 8151 && PAGE=vesper.html node tests/play.mjs practice 390 844 8152 && PAGE=vesper.html node tests/play.mjs memory 390 844 8153 && PAGE=vesper.html node tests/play.mjs race 390 844 8154"
   },
-  "devDependencies": { "puppeteer-core": "^24.0.0" }
+  "devDependencies": {
+    "puppeteer-core": "^24.0.0"
+  }
 }
